@@ -1,0 +1,282 @@
+sk	en	de	fr	es	uk	ru
+Tyrkysová	Turquoise	Türkis	Turquoise	Turquesa	Бірюзовий	Бирюзовый
+Modrá	Blue	Blau	Bleu	Azul	Синій	Синий
+Zelená	Green	Grün	Vert	Verde	Зелений	Зелёный
+Červená	Red	Rot	Rouge	Rojo	Червоний	Красный
+Fialová	Purple	Violett	Violet	Morado	Фіолетовий	Фиолетовый
+Oranžová	Orange	Orange	Orange	Naranja	Помаранчевий	Оранжевый
+Počkajte na dokončenie operácie.	Wait for the operation to finish.	Bitte warten Sie, bis der Vorgang abgeschlossen ist.	Attendez la fin de l’opération.	Espera a que termine la operación.	Дочекайтеся завершення операції.	Дождитесь завершения операции.
+Komprimovať	Compress	Komprimieren	Compresser	Comprimir	Стиснути	Сжать
+Rozbaliť	Extract	Entpacken	Extraire	Extraer	Розпакувати	Распаковать
+Rozbaliť archívy ZIP, RAR a 7z	Extract ZIP, RAR and 7z archives	ZIP-, RAR- und 7z-Archive entpacken	Extraire les archives ZIP, RAR et 7z	Extraer archivos ZIP, RAR y 7z	Розпакувати архіви ZIP, RAR і 7z	Распаковать архивы ZIP, RAR и 7z
+Skryté	Hidden	Versteckte	Masqués	Ocultos	Приховані	Скрытые
+Zobraziť skryté a systémové položky (Ctrl + H)	Show hidden and system items (Ctrl + H)	Versteckte und Systemdateien anzeigen (Ctrl + H)	Afficher les éléments masqués et système (Ctrl + H)	Mostrar elementos ocultos y del sistema (Ctrl + H)	Показати приховані й системні елементи (Ctrl + H)	Показать скрытые и системные элементы (Ctrl + H)
+Zobrazenie	View	Ansicht	Affichage	Vista	Вигляд	Вид
+Veľkosť ikon, textu a rozostupy riadkov	Icon size, text size and row spacing	Symbolgröße, Schriftgröße und Zeilenabstand	Taille des icônes et du texte, espacement des lignes	Tamaño de iconos, texto y espaciado de filas	Розмір піктограм, тексту й відстань між рядками	Размер значков, текста и интервал строк
+Téma	Theme	Design	Thème	Tema	Тема	Тема
+Prepnúť aktívny panel (Ctrl + Tab)	Switch active pane (Ctrl + Tab)	Aktiven Bereich wechseln (Ctrl + Tab)	Changer de volet actif (Ctrl + Tab)	Cambiar panel activo (Ctrl + Tab)	Змінити активну панель (Ctrl + Tab)	Сменить активную панель (Ctrl + Tab)
+Prepnúť aktívny panel	Switch active pane	Aktiven Bereich wechseln	Changer de volet actif	Cambiar panel activo	Змінити активну панель	Сменить активную панель
+Premenovať	Rename	Umbenennen	Renommer	Renombrar	Перейменувати	Переименовать
+Kopírovať	Copy	Kopieren	Copier	Copiar	Копіювати	Копировать
+Presunúť	Move	Verschieben	Déplacer	Mover	Перемістити	Переместить
+Nový priečinok	New folder	Neuer Ordner	Nouveau dossier	Nueva carpeta	Нова папка	Новая папка
+Do Koša	Recycle	Papierkorb	Corbeille	Papelera	У кошик	В корзину
+Trvalo vymazať	Delete permanently	Endgültig löschen	Supprimer définitivement	Eliminar definitivamente	Видалити назавжди	Удалить навсегда
+Trvalo vymazať bez použitia Koša	Delete permanently without using the Recycle Bin	Endgültig löschen, ohne den Papierkorb zu verwenden	Supprimer sans passer par la corbeille	Eliminar sin pasar por la papelera	Видалити без переміщення в кошик	Удалить без перемещения в корзину
+Ľavý panel	Left pane	Links	Volet gauche	Panel izquierdo	Ліва панель	Левая панель
+Pravý panel	Right pane	Rechts	Volet droit	Panel derecho	Права панель	Правая панель
+Domov	Home	Start	Accueil	Inicio	Домівка	Главная
+Pracovná plocha	Desktop	Desktop	Bureau	Escritorio	Робочий стіл	Рабочий стол
+Dokumenty	Documents	Dokumente	Documents	Documentos	Документи	Документы
+Stiahnuté súbory	Downloads	Downloads	Téléchargements	Descargas	Завантаження	Загрузки
+Obrázky	Pictures	Bilder	Images	Imágenes	Зображення	Изображения
+Výška riadka 	Row height 	Zeilenhöhe 	Hauteur de ligne 	Altura de fila 	Висота рядка 	Высота строки 
+ (predvolená)	 (default)	 (Standard)	 (par défaut)	 (predeterminado)	 (типово)	 (по умолчанию)
+Téma · 	Theme · 	Design · 	Thème · 	Tema · 	Тема · 	Тема · 
+Obnoviť	Restore	Wiederherstellen	Restaurer	Restaurar	Відновити	Восстановить
+Maximalizovať	Maximize	Maximieren	Agrandir	Maximizar	Розгорнути	Развернуть
+Načítavam…	Loading…	Wird geladen…	Chargement…	Cargando…	Завантаження…	Загрузка…
+Priečinok nie je dostupný	Folder unavailable	Ordner nicht verfügbar	Dossier indisponible	Carpeta no disponible	Папка недоступна	Папка недоступна
+Bez podpriečinkov	No subfolders	Keine Unterordner	Aucun sous-dossier	Sin subcarpetas	Немає вкладених папок	Нет вложенных папок
+Zobrazujú sa aj skryté položky.	Hidden items are visible.	Versteckte Elemente werden angezeigt.	Les éléments masqués sont visibles.	Se muestran los elementos ocultos.	Приховані елементи показано.	Скрытые элементы показаны.
+Skryté položky sa nezobrazujú.	Hidden items are not shown.	Versteckte Elemente werden ausgeblendet.	Les éléments masqués ne sont pas affichés.	No se muestran los elementos ocultos.	Приховані елементи не показано.	Скрытые элементы не показаны.
+Operácia sa nedokončila.	Operation incomplete.	Vorgang nicht abgeschlossen.	Opération inachevée.	Operación incompleta.	Операцію не завершено.	Операция не завершена.
+Operácia sa nedokončila	Operation incomplete	Vorgang nicht abgeschlossen	Opération inachevée	Operación incompleta	Операцію не завершено	Операция не завершена
+Zavrieť	Close	Schließen	Fermer	Cerrar	Закрити	Закрыть
+Ďalšie chyby: 	More errors: 	Weitere Fehler: 	Autres erreurs : 	Más errores: 	Інші помилки: 	Другие ошибки: 
+ do druhého panela	 to the other pane	 in den anderen Bereich	 vers l’autre volet	 al otro panel	 до іншої панелі	 в другую панель
+Počet položiek: 	Items: 	Elemente: 	Éléments : 	Elementos: 	Елементи: 	Элементы: 
+Presúvam položky…	Moving items…	Verschieben…	Déplacement…	Moviendo…	Переміщення…	Перемещение…
+Kopírujem položky…	Copying items…	Kopieren…	Copie…	Copiando…	Копіювання…	Копирование…
+Presunuté položky:	Items moved:	Verschoben:	Éléments déplacés :	Elementos movidos:	Переміщено:	Перемещено:
+Skopírované položky:	Items copied:	Kopiert:	Éléments copiés :	Elementos copiados:	Скопійовано:	Скопировано:
+Vytvoriť	Create	Erstellen	Créer	Crear	Створити	Создать
+Vytváram priečinok…	Creating folder…	Ordner wird erstellt…	Création du dossier…	Creando carpeta…	Створення папки…	Создание папки…
+Vytvorený priečinok: 	Folder created: 	Ordner erstellt: 	Dossier créé : 	Carpeta creada: 	Створено папку: 	Создана папка: 
+Premenovať položku	Rename item	Element umbenennen	Renommer l’élément	Renombrar elemento	Перейменувати елемент	Переименовать элемент
+Premenúvam položku…	Renaming item…	Umbenennen…	Changement de nom…	Renombrando…	Перейменування…	Переименование…
+Premenované na: 	Renamed to: 	Umbenannt in: 	Nouveau nom : 	Nuevo nombre: 	Нова назва: 	Новое имя: 
+Presunúť do Koša	Move to Recycle Bin	In den Papierkorb verschieben	Mettre à la corbeille	Mover a la papelera	Перемістити в кошик	Переместить в корзину
+Počet vybraných položiek: 	Selected items: 	Ausgewählt: 	Éléments sélectionnés : 	Elementos seleccionados: 	Вибрано елементів: 	Выбрано элементов: 
+Presúvam do Koša…	Moving to Recycle Bin…	In den Papierkorb verschieben…	Mise à la corbeille…	Moviendo a la papelera…	Переміщення в кошик…	Перемещение в корзину…
+Položky presunuté do Koša:	Items recycled:	Im Papierkorb:	Éléments mis à la corbeille :	En la papelera:	У кошику:	В корзине:
+Archív	Archive	Archiv	Archive	Archivo	Архів	Архив
+Vytvoriť ZIP archív	Create ZIP archive	ZIP-Archiv erstellen	Créer une archive ZIP	Crear archivo ZIP	Створити ZIP-архів	Создать ZIP-архив
+Uložiť do 	Save to 	Speichern in 	Enregistrer dans 	Guardar en 	Зберегти в 	Сохранить в 
+Komprimujem položky…	Compressing…	Komprimieren…	Compression…	Comprimiendo…	Стиснення…	Сжатие…
+Vytvorený archív: 	Archive created: 	Archiv erstellt: 	Archive créée : 	Archivo creado: 	Архів створено: 	Архив создан: 
+Rozbaliť archív	Extract archive	Archiv entpacken	Extraire l’archive	Extraer archivo	Розпакувати архів	Распаковать архив
+Rozbaliť archívy	Extract archives	Archive entpacken	Extraire les archives	Extraer archivos	Розпакувати архіви	Распаковать архивы
+Každý archív sa rozbalí do vlastného priečinka.	Each archive will be extracted into its own folder.	Jedes Archiv wird in einen eigenen Ordner entpackt.	Chaque archive sera extraite dans son propre dossier.	Cada archivo se extraerá en su propia carpeta.	Кожен архів буде розпаковано в окрему папку.	Каждый архив будет распакован в отдельную папку.
+Rozbaľujem archív…	Extracting…	Entpacken…	Extraction…	Extrayendo…	Розпакування…	Распаковка…
+Cieľový priečinok neexistuje: 	Destination folder does not exist: 	Zielordner fehlt: 	Dossier de destination introuvable : 	La carpeta de destino no existe: 	Цільової папки немає: 	Целевая папка не существует: 
+Rozbalené do: 	Extracted to: 	Entpackt nach: 	Extraction dans : 	Extraído en: 	Розпаковано в: 	Распаковано в: 
+Rozbalené archívy:	Archives extracted:	Entpackte Archive:	Archives extraites :	Archivos extraídos:	Розпаковано архівів:	Распаковано архивов:
+Vystrihnuté položky: 	Items cut: 	Ausgeschnitten: 	Éléments coupés : 	Elementos cortados: 	Вирізано: 	Вырезано: 
+Položky v schránke: 	Items on clipboard: 	In der Zwischenablage: 	Éléments du presse-papiers : 	En el portapapeles: 	У буфері обміну: 	В буфере обмена: 
+Schránka je momentálne nedostupná. Skús to znova.	Clipboard unavailable. Try again.	Zwischenablage nicht verfügbar. Erneut versuchen.	Presse-papiers indisponible. Réessayez.	Portapapeles no disponible. Inténtalo de nuevo.	Буфер обміну недоступний. Спробуйте ще раз.	Буфер обмена недоступен. Повторите попытку.
+Schránka neobsahuje súbory.	No files on the clipboard.	Keine Dateien in der Zwischenablage.	Aucun fichier dans le presse-papiers.	No hay archivos en el portapapeles.	Буфер обміну не містить файлів.	В буфере обмена нет файлов.
+Vkladám položky…	Pasting…	Einfügen…	Collage…	Pegando…	Вставлення…	Вставка…
+Vložené položky:	Items pasted:	Eingefügt:	Éléments collés :	Elementos pegados:	Вставлено:	Вставлено:
+Veľkosť   {0}	Size   {0}	Größe   {0}	Taille   {0}	Tamaño   {0}	Розмір   {0}	Размер   {0}
+Kopírovať cestu	Copy path	Pfad kopieren	Copier le chemin	Copiar ruta	Копіювати шлях	Копировать путь
+Cesta bola skopírovaná do schránky.	Path copied to clipboard.	Pfad in die Zwischenablage kopiert.	Chemin copié dans le presse-papiers.	Ruta copiada al portapapeles.	Шлях скопійовано в буфер обміну.	Путь скопирован в буфер обмена.
+Zrušiť	Cancel	Abbrechen	Annuler	Cancelar	Скасувати	Отмена
+Otvoriť v programe	Open with	Öffnen mit	Ouvrir avec	Abrir con	Відкрити за допомогою	Открыть с помощью
+Vyberte aplikáciu	Choose an app	App auswählen	Choisir une application	Elegir una aplicación	Виберіть програму	Выберите приложение
+Vyberte aplikáciu pre súbory 	Choose an app for 	App auswählen für 	Choisir une application pour 	Elegir una aplicación para 	Виберіть програму для 	Выберите приложение для 
+Súbor nemá príponu. Aplikáciu môžete použiť len raz.	Files without an extension can be opened once only.	Dateien ohne Erweiterung können nur einmal geöffnet werden.	Sans extension, le choix n’est valable qu’une fois.	Sin extensión, la elección solo se aplica una vez.	Для файлів без розширення вибір діє лише один раз.	Для файлов без расширения выбор действует только один раз.
+Uložená aplikácia už nie je dostupná. Vyberte novú alebo použite nastavenia Windowsu.	Saved app unavailable. Choose another or use Windows defaults.	Gespeicherte App fehlt. Andere App oder Windows-Standard wählen.	Application indisponible. Choisissez une autre application ou les paramètres Windows.	Aplicación no disponible. Elige otra o usa los ajustes de Windows.	Програма недоступна. Виберіть іншу або скористайтеся параметрами Windows.	Приложение недоступно. Выберите другое или используйте настройки Windows.
+Voľba „Vždy vo FileHelm“ platí pre všetky súbory 	“Always in FileHelm” applies to all files of type 	„Immer in FileHelm“ gilt für alle Dateien vom Typ 	« Toujours dans FileHelm » s’applique à tous les fichiers 	«Siempre en FileHelm» se aplica a todos los archivos 	«Завжди у FileHelm» діє для всіх файлів 	«Всегда в FileHelm» действует для всех файлов 
+ v oboch paneloch. Nastavenia Windowsu sa nezmenia.	 in both panes. Windows settings stay unchanged.	 in beiden Bereichen. Windows-Einstellungen bleiben unverändert.	 dans les deux volets. Les paramètres Windows restent inchangés.	 en ambos paneles. No se modifican los ajustes de Windows.	 в обох панелях. Параметри Windows не зміняться.	 в обеих панелях. Настройки Windows не изменятся.
+Vybrať aplikáciu	Select app	App auswählen	Sélectionner une application	Seleccionar aplicación	Вибрати програму	Выбрать приложение
+Aplikácie (*.exe)|*.exe	Apps (*.exe)|*.exe	Apps (*.exe)|*.exe	Applications (*.exe)|*.exe	Aplicaciones (*.exe)|*.exe	Програми (*.exe)|*.exe	Приложения (*.exe)|*.exe
+Zadajte cestu k priečinku.	Enter a folder path.	Ordnerpfad eingeben.	Saisissez un chemin de dossier.	Introduce una ruta de carpeta.	Введіть шлях до папки.	Введите путь к папке.
+ – súbory	 – files	 – Dateien	 – fichiers	 – archivos	 – файли	 – файлы
+Všetky typy	All types	Alle Typen	Tous les types	Todos los tipos	Усі типи	Все типы
+Filtrovať podľa typu	Filter by type	Nach Typ filtern	Filtrer par type	Filtrar por tipo	Фільтр за типом	Фильтр по типу
+Vlastnosti	Properties	Eigenschaften	Propriétés	Propiedades	Властивості	Свойства
+Vlastnosti sa nedajú načítať	Cannot load properties	Eigenschaften nicht verfügbar	Impossible de lire les propriétés	No se pueden cargar las propiedades	Не вдалося завантажити властивості	Не удалось загрузить свойства
+Výber: 	Selected: 	Auswahl: 	Sélection : 	Selección: 	Вибрано: 	Выбрано: 
+Otvoriť	Open	Öffnen	Ouvrir	Abrir	Відкрити	Открыть
+Otvoriť v programe…	Open with…	Öffnen mit…	Ouvrir avec…	Abrir con…	Відкрити за допомогою…	Открыть с помощью…
+Pridať medzi obľúbené	Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favoritos	Додати до обраного	Добавить в избранное
+Kopírovať do schránky	Copy to clipboard	In die Zwischenablage kopieren	Copier dans le presse-papiers	Copiar al portapapeles	Копіювати в буфер обміну	Копировать в буфер обмена
+Vystrihnúť	Cut	Ausschneiden	Couper	Cortar	Вирізати	Вырезать
+Prilepiť	Paste	Einfügen	Coller	Pegar	Вставити	Вставить
+Komprimovať do ZIP	Compress to ZIP	Als ZIP komprimieren	Compresser en ZIP	Comprimir en ZIP	Стиснути у ZIP	Сжать в ZIP
+Rozbaliť archív…	Extract archive…	Archiv entpacken…	Extraire l’archive…	Extraer archivo…	Розпакувати архів…	Распаковать архив…
+Odobrať z obľúbených	Remove from favorites	Aus Favoriten entfernen	Retirer des favoris	Quitar de favoritos	Прибрати з обраного	Убрать из избранного
+Rozbaliť archívy…	Extract archives…	Archive entpacken…	Extraire les archives…	Extraer archivos…	Розпакувати архіви…	Распаковать архивы…
+Nadradené priečinky	Parent folders	Übergeordnete Ordner	Dossiers parents	Carpetas superiores	Батьківські папки	Родительские папки
+Podpriečinky · 	Subfolders · 	Unterordner · 	Sous-dossiers · 	Subcarpetas · 	Вкладені папки · 	Вложенные папки · 
+Žiadne podpriečinky	No subfolders	Keine Unterordner	Aucun sous-dossier	Sin subcarpetas	Немає вкладених папок	Нет вложенных папок
+Podpriečinky sa nepodarilo načítať	Cannot load subfolders	Unterordner nicht verfügbar	Sous-dossiers indisponibles	No se pueden cargar las subcarpetas	Не вдалося завантажити вкладені папки	Не удалось загрузить вложенные папки
+Hľadať aj v podpriečinkoch…	Search subfolders too…	Auch Unterordner durchsuchen…	Inclure les sous-dossiers…	Buscar en subcarpetas…	Шукати також у вкладених папках…	Искать и во вложенных папках…
+Filtrovať podľa názvu…	Filter by name…	Nach Name filtern…	Filtrer par nom…	Filtrar por nombre…	Фільтр за назвою…	Фильтр по имени…
+Súbor sa nepodarilo otvoriť	Cannot open file	Datei lässt sich nicht öffnen	Impossible d’ouvrir le fichier	No se puede abrir el archivo	Не вдалося відкрити файл	Не удалось открыть файл
+Kapacita nedostupná	Capacity unavailable	Kapazität unbekannt	Capacité inconnue	Capacidad no disponible	Місткість невідома	Ёмкость неизвестна
+Veľkosť disku sa nepodarilo zistiť.	Cannot determine disk capacity.	Datenträgergröße nicht verfügbar.	Capacité du disque indisponible.	No se pudo determinar la capacidad del disco.	Не вдалося визначити місткість диска.	Не удалось определить ёмкость диска.
+Obsadené: 	Used: 	Belegt: 	Utilisé : 	Usado: 	Зайнято: 	Занято: 
+)\nVoľné: 	)\nFree: 	)\nFrei: 	)\nLibre : 	)\nLibre: 	)\nВільно: 	)\nСвободно: 
+nedostupná	unavailable	unbekannt	indisponible	no disponible	недоступно	недоступно
+Veľkosť priečinka: 	Folder size: 	Ordnergröße: 	Taille du dossier : 	Tamaño de carpeta: 	Розмір папки: 	Размер папки: 
+Celý priečinok vrátane skrytých položiek a podpriečinkov, bez odkazov na priečinky.	Includes hidden items and subfolders, excluding folder links.	Einschließlich versteckter Elemente und Unterordner, ohne Ordnerverknüpfungen.	Éléments masqués et sous-dossiers inclus, hors liens vers des dossiers.	Incluye elementos ocultos y subcarpetas, excepto enlaces a carpetas.	Включно з прихованими елементами та вкладеними папками, без посилань на папки.	Включая скрытые элементы и вложенные папки, без ссылок на папки.
+ · Počítam…	 · Calculating…	 · Berechnung…	 · Calcul…	 · Calculando…	 · Обчислення…	 · Подсчёт…
+\nČasť obsahu je nedostupná.	\nSome contents are unavailable.	\nEinige Inhalte sind nicht verfügbar.	\nCertains éléments sont indisponibles.	\nParte del contenido no está disponible.	\nЧастина вмісту недоступна.	\nЧасть содержимого недоступна.
+Vyhľadávam…	Searching…	Suche…	Recherche…	Buscando…	Пошук…	Поиск…
+Načítavam priečinok…	Loading folder…	Ordner wird geladen…	Chargement du dossier…	Cargando carpeta…	Завантаження папки…	Загрузка папки…
+Priečinok sa nedá načítať: 	Cannot load folder: 	Ordner nicht verfügbar: 	Impossible de charger le dossier : 	No se puede cargar la carpeta: 	Не вдалося завантажити папку: 	Не удалось загрузить папку: 
+Priečinok sa nedá načítať.	Cannot load folder.	Ordner nicht verfügbar.	Impossible de charger le dossier.	No se puede cargar la carpeta.	Не вдалося завантажити папку.	Не удалось загрузить папку.
+Názov	Name	Name	Nom	Nombre	Назва	Имя
+Veľkosť	Size	Größe	Taille	Tamaño	Розмір	Размер
+Zmenené	Modified	Geändert	Modifié	Modificado	Змінено	Изменён
+Typ	Type	Typ	Type	Tipo	Тип	Тип
+Zoradiť podľa stĺpca 	Sort by 	Sortieren nach 	Trier par 	Ordenar por 	Сортувати за 	Сортировать по 
+Nenašli sa žiadne výsledky.	No results found.	Keine Treffer.	Aucun résultat.	No se encontraron resultados.	Нічого не знайдено.	Ничего не найдено.
+V tomto priečinku nie sú žiadne viditeľné položky.	No visible items in this folder.	Keine sichtbaren Elemente in diesem Ordner.	Aucun élément visible dans ce dossier.	No hay elementos visibles en esta carpeta.	У цій папці немає видимих елементів.	В этой папке нет видимых элементов.
+Priečinky: 	Folders: 	Ordner: 	Dossiers : 	Carpetas: 	Папки: 	Папки: 
+  ·  Súbory: 	  ·  Files: 	  ·  Dateien: 	  ·  Fichiers : 	  ·  Archivos: 	  ·  Файли: 	  ·  Файлы: 
+  ·  Prvých 	  ·  First 	  ·  Erste 	  ·  Limite de 	  ·  Primeros 	  ·  Перші 	  ·  Первые 
+ výsledkov	 results	 Treffer	 résultats	 resultados	 результатів	 результатов
+  ·  Nedostupné: 	  ·  Unavailable: 	  ·  Nicht verfügbar: 	  ·  Indisponibles : 	  ·  No disponibles: 	  ·  Недоступні: 	  ·  Недоступно: 
+Rozbaliť alebo zbaliť priečinok	Expand or collapse folder	Ordner ein- oder ausklappen	Développer ou réduire le dossier	Expandir o contraer carpeta	Розгорнути або згорнути папку	Развернуть или свернуть папку
+Ťahaním zmeníte šírku. Dvojklik obnoví pôvodnú šírku.	Drag to resize. Double-click to reset.	Ziehen zum Anpassen. Doppelklick zum Zurücksetzen.	Faites glisser pour ajuster. Double-cliquez pour rétablir.	Arrastra para ajustar. Doble clic para restablecer.	Перетягніть, щоб змінити ширину. Двічі клацніть для скидання.	Перетащите для изменения ширины. Двойной щелчок для сброса.
+Aplikácie	Apps	Apps	Applications	Aplicaciones	Програми	Приложения
+Podľa nastavení Windowsu	Use Windows defaults	Windows-Standard	Paramètres Windows	Ajustes de Windows	Параметри Windows	Настройки Windows
+Predvolená	Default	Standard	Par défaut	Predeterminada	Типова	По умолчанию
+Vybrať inú aplikáciu…	Choose another app…	Andere App auswählen…	Autre application…	Elegir otra aplicación…	Вибрати іншу програму…	Выбрать другое приложение…
+Predvolené aplikácie Windowsu ↗	Windows default apps ↗	Windows-Standard-Apps ↗	Applications par défaut ↗	Aplicaciones predeterminadas ↗	Типові програми Windows ↗	Приложения по умолчанию ↗
+Len raz	Just once	Nur einmal	Une seule fois	Solo una vez	Лише раз	Только раз
+Vždy vo FileHelm	Always in FileHelm	Immer in FileHelm	Toujours dans FileHelm	Siempre en FileHelm	Завжди у FileHelm	Всегда в FileHelm
+Aktívny	Active	Aktiv	Actif	Activo	Активна	Активна
+Späť (Alt + ←)	Back (Alt + ←)	Zurück (Alt + ←)	Retour (Alt + ←)	Atrás (Alt + ←)	Назад (Alt + ←)	Назад (Alt + ←)
+Späť	Back	Zurück	Retour	Atrás	Назад	Назад
+Dopredu (Alt + →)	Forward (Alt + →)	Vorwärts (Alt + →)	Suivant (Alt + →)	Adelante (Alt + →)	Вперед (Alt + →)	Вперёд (Alt + →)
+Dopredu	Forward	Vorwärts	Suivant	Adelante	Вперед	Вперёд
+Nadradený priečinok (Alt + ↑)	Up one level (Alt + ↑)	Eine Ebene höher (Alt + ↑)	Dossier parent (Alt + ↑)	Subir un nivel (Alt + ↑)	На рівень вище (Alt + ↑)	На уровень выше (Alt + ↑)
+Nadradený priečinok	Up one level	Eine Ebene höher	Dossier parent	Subir un nivel	На рівень вище	На уровень выше
+Obnoviť (Ctrl + R)	Refresh (Ctrl + R)	Aktualisieren (Ctrl + R)	Actualiser (Ctrl + R)	Actualizar (Ctrl + R)	Оновити (Ctrl + R)	Обновить (Ctrl + R)
+Cesta k priečinku	Folder path	Ordnerpfad	Chemin du dossier	Ruta de carpeta	Шлях до папки	Путь к папке
+Prejsť na zadanú cestu (Enter)	Go to path (Enter)	Zum Pfad wechseln (Enter)	Accéder au chemin (Enter)	Ir a la ruta (Enter)	Перейти за шляхом (Enter)	Перейти по пути (Enter)
+Prejsť na zadanú cestu	Go to path	Zum Pfad wechseln	Accéder au chemin	Ir a la ruta	Перейти за шляхом	Перейти по пути
+Hľadať	Search	Suchen	Rechercher	Buscar	Пошук	Поиск
+Hľadať aj v podpriečinkoch (Ctrl + Shift + F)	Search subfolders (Ctrl + Shift + F)	Unterordner durchsuchen (Ctrl + Shift + F)	Rechercher dans les sous-dossiers (Ctrl + Shift + F)	Buscar en subcarpetas (Ctrl + Shift + F)	Пошук у вкладених папках (Ctrl + Shift + F)	Поиск во вложенных папках (Ctrl + Shift + F)
+Hľadať v podpriečinkoch	Search subfolders	Unterordner durchsuchen	Rechercher dans les sous-dossiers	Buscar en subcarpetas	Пошук у вкладених папках	Поиск во вложенных папках
+Minimalizovať	Minimize	Minimieren	Réduire	Minimizar	Згорнути	Свернуть
+RÝCHLY PRÍSTUP	QUICK ACCESS	SCHNELLZUGRIFF	ACCÈS RAPIDE	ACCESO RÁPIDO	ШВИДКИЙ ДОСТУП	БЫСТРЫЙ ДОСТУП
+OBĽÚBENÉ	FAVORITES	FAVORITEN	FAVORIS	FAVORITOS	ОБРАНЕ	ИЗБРАННОЕ
+STROM PRIEČINKOV	FOLDER TREE	ORDNERSTRUKTUR	ARBORESCENCE	ÁRBOL DE CARPETAS	ДЕРЕВО ПАПОК	ДЕРЕВО ПАПОК
+Strom priečinkov	Folder tree	Ordnerstruktur	Arborescence	Árbol de carpetas	Дерево папок	Дерево папок
+Šírka stromu priečinkov	Folder tree width	Breite der Ordnerstruktur	Largeur de l’arborescence	Ancho del árbol	Ширина дерева папок	Ширина дерева папок
+Šírka panelov	Pane width	Bereichsbreite	Largeur des volets	Ancho de paneles	Ширина панелей	Ширина панелей
+Pripravené	Ready	Bereit	Prêt	Listo	Готово	Готово
+Nastavenia	Settings	Einstellungen	Paramètres	Configuración	Налаштування	Настройки
+Jazyk	Language	Sprache	Langue	Idioma	Мова	Язык
+Otváranie priečinkov	Opening folders	Ordner öffnen	Ouverture des dossiers	Abrir carpetas	Відкриття папок	Открытие папок
+Otvárať bežné priečinky vrátane priečinkov na ploche vo FileHelme. Platí pre tento účet Windows.	Open regular folders, including those on the desktop, in FileHelm for this Windows account.	Normale Ordner einschließlich Desktop-Ordnern für dieses Windows-Konto mit FileHelm öffnen.	Ouvrir les dossiers ordinaires, y compris ceux du bureau, dans FileHelm pour ce compte Windows.	Abrir las carpetas normales, incluidas las del escritorio, con FileHelm para esta cuenta de Windows.	Відкривати звичайні папки, зокрема на робочому столі, у FileHelm для цього облікового запису Windows.	Открывать обычные папки, в том числе на рабочем столе, в FileHelm для этой учётной записи Windows.
+Zobrazenie súborov	File view	Dateiansicht	Affichage des fichiers	Vista de archivos	Вигляд файлів	Вид файлов
+Nastavenia platia pre oba panely.	Applies to both panes.	Gilt für beide Bereiche.	S’applique aux deux volets.	Se aplica a ambos paneles.	Для обох панелей.	Для обеих панелей.
+Predvoľby zobrazenia	View presets	Ansichtsvorlagen	Préréglages	Vistas predefinidas	Варіанти вигляду	Варианты вида
+Kompaktné	Compact	Kompakt	Compact	Compacta	Компактний	Компактный
+Pôvodné	Original	Original	Original	Original	Звичайний	Обычный
+Veľké	Large	Groß	Grand	Grande	Великий	Крупный
+Ikony	Icons	Symbole	Icônes	Iconos	Піктограми	Значки
+Názvy súborov a priečinkov	File and folder names	Datei- und Ordnernamen	Noms des fichiers et dossiers	Nombres de archivos y carpetas	Назви файлів і папок	Имена файлов и папок
+Veľkosť, dátum a typ	Size, date and type	Größe, Datum und Typ	Taille, date et type	Tamaño, fecha y tipo	Розмір, дата й тип	Размер, дата и тип
+Rozostup riadkov	Row spacing	Zeilenabstand	Espacement des lignes	Espaciado de filas	Інтервал між рядками	Интервал между строками
+Ukážka	Preview	Vorschau	Aperçu	Vista previa	Попередній перегляд	Просмотр
+Projekty	Projects	Projekte	Projets	Proyectos	Проєкти	Проекты
+Obnoviť sklo	Reset glass	Glas zurücksetzen	Réinitialiser le verre	Restablecer cristal	Скинути скло	Сбросить стекло
+Obnoviť predvolené nastavenia skla bez zmeny farby akcentu	Restore glass defaults and keep the accent color	Glas zurücksetzen und Akzentfarbe behalten	Rétablir le verre sans changer la couleur d’accentuation	Restablecer el cristal y mantener el color de acento	Відновити параметри скла без зміни акцентного кольору	Сбросить стекло и сохранить цвет акцента
+Tmavá	Dark	Dunkel	Sombre	Oscuro	Темна	Тёмная
+Svetlá	Light	Hell	Clair	Claro	Світла	Светлая
+Sklenená	Glass	Glas	Verre	Cristal	Скляна	Стекло
+Farba akcentu	Accent color	Akzentfarbe	Couleur d’accentuation	Color de acento	Акцентний колір	Цвет акцента
+Odtieň skla	Glass tone	Glaston	Teinte	Tono	Відтінок	Оттенок
+Tmavé sklo	Dark glass	Dunkles Glas	Verre sombre	Cristal oscuro	Темне скло	Тёмное стекло
+Tmavý	Dark	Dunkel	Sombre	Oscuro	Темний	Тёмный
+Svetlé sklo	Light glass	Helles Glas	Verre clair	Cristal claro	Світле скло	Светлое стекло
+Svetlý	Light	Hell	Clair	Claro	Світлий	Светлый
+Priehľadnosť	Transparency	Transparenz	Transparence	Transparencia	Прозорість	Прозрачность
+Priehľadnosť skla	Glass transparency	Glastransparenz	Transparence du verre	Transparencia del cristal	Прозорість скла	Прозрачность стекла
+Rozmazanie pozadia	Background blur	Hintergrundunschärfe	Flou d’arrière-plan	Desenfoque del fondo	Розмиття тла	Размытие фона
+Žiadne	None	Keine	Aucun	Ninguno	Немає	Нет
+Jemné	Soft	Leicht	Léger	Suave	Легке	Лёгкое
+Mliečne	Frosted	Milchglas	Dépoli	Esmerilado	Матове	Матовое
+Tónovanie akcentom	Accent tint	Akzenttönung	Teinte d’accent	Tinte de acento	Тонування	Тонирование
+Pridať do skla farbu vybranú vyššie	Tint the glass with the selected color	Glas mit der gewählten Farbe tönen	Teinter le verre avec la couleur choisie	Teñir el cristal con el color elegido	Тонувати скло вибраним кольором	Тонировать стекло выбранным цветом
+Krytie panelov	Pane opacity	Deckkraft der Bereiche	Opacité des volets	Opacidad de paneles	Непрозорість панелей	Непрозрачность панелей
+Zosilniť pozadie zoznamov a líšt bez zmeny priehľadnosti zvyšku okna	Increase opacity of lists and bars only	Nur Listen und Leisten deckender machen	Augmenter l’opacité des listes et barres uniquement	Aumentar solo la opacidad de listas y barras	Збільшити непрозорість лише списків і панелей	Увеличить непрозрачность только списков и панелей
+Efekt skla nie je dostupný. Skontrolujte efekty priehľadnosti v nastaveniach Windowsu.	Glass unavailable. Check Windows transparency settings.	Glas nicht verfügbar. Windows-Transparenzeffekte prüfen.	Verre indisponible. Vérifiez la transparence dans Windows.	Cristal no disponible. Revisa la transparencia de Windows.	Скло недоступне. Перевірте прозорість у Windows.	Стекло недоступно. Проверьте прозрачность в Windows.
+Otvárať priečinky vo FileHelme? Pred presunutím alebo odstránením programu túto voľbu vypnite.	Open folders in FileHelm? Turn this off before moving or deleting the app.	Ordner in FileHelm öffnen? Vor dem Verschieben oder Löschen der App deaktivieren.	Ouvrir les dossiers dans FileHelm ? Désactivez cette option avant de déplacer ou supprimer l’application.	¿Abrir carpetas en FileHelm? Desactiva esta opción antes de mover o borrar la aplicación.	Відкривати папки у FileHelm? Вимкніть цю опцію перед переміщенням або видаленням програми.	Открывать папки в FileHelm? Отключите эту настройку перед перемещением или удалением приложения.
+Obnoviť pôvodný spôsob otvárania priečinkov?	Restore the previous folder handler?	Bisherige Ordnerzuordnung wiederherstellen?	Rétablir l’ouverture précédente des dossiers ?	¿Restaurar el método anterior de apertura de carpetas?	Відновити попередній спосіб відкриття папок?	Восстановить прежний способ открытия папок?
+Zapnúť	Enable	Aktivieren	Activer	Activar	Увімкнути	Включить
+Priečinky sa otvárajú vo FileHelme.	Folders now open in FileHelm.	Ordner werden in FileHelm geöffnet.	Les dossiers s’ouvrent dans FileHelm.	Las carpetas se abren en FileHelm.	Папки відкриваються у FileHelm.	Папки открываются в FileHelm.
+Pôvodné nastavenie bolo obnovené.	Previous setting restored.	Vorherige Einstellung wiederhergestellt.	Réglage précédent rétabli.	Se restauró el ajuste anterior.	Попереднє налаштування відновлено.	Прежняя настройка восстановлена.
+Obnoviť pôvodné nastavenie	Restore previous setting	Vorherige Einstellung wiederherstellen	Rétablir le réglage précédent	Restaurar ajuste anterior	Відновити попереднє налаштування	Восстановить прежнюю настройку
+Nastaviť FileHelm ako predvolený	Set FileHelm as default	FileHelm als Standard festlegen	Définir FileHelm par défaut	Usar FileHelm por defecto	Зробити FileHelm основним	Использовать FileHelm по умолчанию
+Odstránené z obľúbených.	Removed from favorites.	Aus Favoriten entfernt.	Retiré des favoris.	Eliminado de favoritos.	Прибрано з обраного.	Убрано из избранного.
+Pridané medzi obľúbené.	Added to favorites.	Zu Favoriten hinzugefügt.	Ajouté aux favoris.	Añadido a favoritos.	Додано до обраного.	Добавлено в избранное.
+Pridajte položku pravým kliknutím.	Right-click an item to add it.	Per Rechtsklick hinzufügen.	Ajoutez par clic droit.	Añade con el botón derecho.	Додайте правою кнопкою миші.	Добавьте правой кнопкой мыши.
+Položka už nie je dostupná.	Item no longer available.	Element nicht mehr verfügbar.	Élément indisponible.	Elemento no disponible.	Елемент недоступний.	Элемент недоступен.
+Položky sa nepresunú do Koša. Túto akciu nemožno vrátiť späť.	These items will bypass the Recycle Bin. This cannot be undone.	Die Elemente werden ohne Papierkorb gelöscht. Dies lässt sich nicht rückgängig machen.	Ces éléments seront supprimés sans passer par la corbeille. Cette action est irréversible.	Estos elementos se eliminarán sin pasar por la papelera. No se puede deshacer.	Елементи буде видалено без кошика. Цю дію неможливо скасувати.	Элементы будут удалены без корзины. Это действие нельзя отменить.
+Trvalo odstraňujem položky…	Deleting permanently…	Endgültiges Löschen…	Suppression définitive…	Eliminando definitivamente…	Остаточне видалення…	Безвозвратное удаление…
+Trvalo odstránené položky:	Permanently deleted:	Endgültig gelöscht:	Supprimés définitivement :	Eliminados definitivamente:	Видалено назавжди:	Удалено навсегда:
+Priečinok	Folder	Ordner	Dossier	Carpeta	Папка	Папка
+Bez prípony	No extension	Ohne Endung	Sans extension	Sin extensión	Без розширення	Без расширения
+Odkaz na priečinok sa do veľkosti nezapočítava.	Folder links are excluded from the size.	Ordnerverknüpfungen werden nicht mitgezählt.	Les liens vers des dossiers sont exclus du calcul.	Se excluyen los enlaces a carpetas.	Посилання на папки не враховуються.	Ссылки на папки не учитываются.
+Počítam veľkosť…	Calculating size…	Größe wird berechnet…	Calcul de la taille…	Calculando tamaño…	Обчислення розміру…	Подсчёт размера…
+Veľkosť sa nepodarilo zistiť.	Cannot determine size.	Größe nicht verfügbar.	Taille indisponible.	Tamaño desconocido.	Розмір невідомий.	Размер неизвестен.
+ · Časť obsahu je nedostupná.	 · Some contents are unavailable.	 · Einige Inhalte sind nicht verfügbar.	 · Certains éléments sont indisponibles.	 · Parte del contenido no está disponible.	 · Частина вмісту недоступна.	 · Часть содержимого недоступна.
+\nVeľkosť   	\nSize   	\nGröße   	\nTaille   	\nTamaño   	\nРозмір   	\nРазмер   
+\nVytvorené   	\nCreated   	\nErstellt   	\nCréation   	\nCreación   	\nСтворено   	\nСоздан   
+\nZmenené   	\nModified   	\nGeändert   	\nModifié   	\nModificado   	\nЗмінено   	\nИзменён   
+\nPosledný prístup   	\nLast accessed   	\nLetzter Zugriff   	\nDernier accès   	\nÚltimo acceso   	\nОстанній доступ   	\nПоследний доступ   
+\nIba na čítanie	\nRead-only	\nSchreibgeschützt	\nLecture seule	\nSolo lectura	\nЛише читання	\nТолько чтение
+\nSkrytá položka	\nHidden item	\nVerstecktes Element	\nÉlément masqué	\nElemento oculto	\nПрихований елемент	\nСкрытый элемент
+\nSystémová položka	\nSystem item	\nSystemelement	\nÉlément système	\nElemento del sistema	\nСистемний елемент	\nСистемный элемент
+Neplatný názov: 	Invalid name: 	Ungültiger Name: 	Nom incorrect : 	Nombre no válido: 	Неприпустима назва: 	Недопустимое имя: 
+Položka s týmto názvom už existuje: 	An item with this name already exists: 	Der Name ist bereits vergeben: 	Ce nom existe déjà : 	Este nombre ya existe: 	Назва вже існує: 	Это имя уже занято: 
+Položka je symbolický odkaz alebo bod pripojenia: 	Symbolic link or mount point: 	Symbolischer Link oder Einhängepunkt: 	Lien symbolique ou point de montage : 	Enlace simbólico o punto de montaje: 	Символічне посилання або точка підключення: 	Символическая ссылка или точка подключения: 
+Priečinok sa nedá vložiť do seba ani do vlastného podpriečinka.	Cannot paste a folder into itself or a subfolder.	Ein Ordner kann nicht in sich selbst oder einen Unterordner eingefügt werden.	Impossible de coller un dossier dans lui-même ou un sous-dossier.	No puedes pegar una carpeta en sí misma ni en una subcarpeta.	Не можна вставити папку в неї саму або її підпапку.	Нельзя вставить папку в неё саму или в её подпапку.
+Kópia je uložená v cieli, originál sa nepodarilo presunúť do Koša. 	Copy saved, but the original could not be recycled. 	Kopie gespeichert. Das Original konnte nicht in den Papierkorb verschoben werden. 	Copie enregistrée. Impossible de mettre l’original à la corbeille. 	Copia guardada. No se pudo enviar el original a la papelera. 	Копію збережено. Не вдалося перемістити оригінал у кошик. 	Копия сохранена. Не удалось переместить оригинал в корзину. 
+Koreň disku nemožno odstrániť.	Cannot delete a drive root.	Laufwerksstamm kann nicht gelöscht werden.	Impossible de supprimer la racine du disque.	No se puede eliminar la raíz del disco.	Не можна видалити корінь диска.	Нельзя удалить корень диска.
+Výber obsahuje viac položiek s rovnakým názvom.	Selection contains duplicate names.	Auswahl enthält doppelte Namen.	La sélection contient des noms identiques.	La selección contiene nombres duplicados.	У вибраних елементів однакові назви.	В выборке есть одинаковые имена.
+Táto verzia .NET nepodporuje kontrolu integrity ZIP archívu.	This .NET version cannot verify ZIP integrity.	Diese .NET-Version kann ZIP-Dateien nicht prüfen.	Cette version de .NET ne peut pas vérifier l’intégrité ZIP.	Esta versión de .NET no puede verificar el ZIP.	Ця версія .NET не може перевірити цілісність ZIP.	Эта версия .NET не может проверить целостность ZIP.
+Nesprávna veľkosť súboru v archíve: 	Incorrect size in archive: 	Falsche Größe im Archiv: 	Taille incorrecte dans l’archive : 	Tamaño incorrecto en el archivo: 	Неправильний розмір в архіві: 	Неверный размер в архиве: 
+Poškodený súbor v archíve: 	Damaged file in archive: 	Beschädigte Datei im Archiv: 	Fichier endommagé dans l’archive : 	Fichero dañado en el archivo: 	Пошкоджений файл в архіві: 	Повреждённый файл в архиве: 
+Neplatná položka archívu: 	Invalid archive entry: 	Ungültiger Archiveintrag: 	Entrée d’archive invalide : 	Entrada no válida: 	Неприпустимий запис архіву: 	Недопустимая запись архива: 
+Archív obsahuje neplatnú cestu.	Invalid path in archive.	Ungültiger Pfad im Archiv.	Chemin incorrect dans l’archive.	Ruta no válida en el archivo.	Неприпустимий шлях в архіві.	Недопустимый путь в архиве.
+Podporované archívy sú ZIP, RAR a 7z.	Supported formats are ZIP, RAR and 7z.	Unterstützte Formate sind ZIP, RAR und 7z.	Formats pris en charge : ZIP, RAR et 7z.	Formatos compatibles: ZIP, RAR y 7z.	Підтримуються ZIP, RAR і 7z.	Поддерживаются ZIP, RAR и 7z.
+Položku sa nepodarilo presunúť do Koša: 	Cannot move to Recycle Bin: 	Nicht in den Papierkorb verschiebbar: 	Impossible de mettre à la corbeille : 	No se pudo mover a la papelera: 	Не вдалося перемістити в кошик: 	Не удалось переместить в корзину: 
+Archívy chránené heslom zatiaľ nie sú podporované.	Password-protected archives are not supported.	Passwortgeschützte Archive werden nicht unterstützt.	Les archives protégées par mot de passe ne sont pas prises en charge.	No se admiten archivos protegidos por contraseña.	Архіви з паролем не підтримуються.	Архивы с паролем не поддерживаются.
+Archív je neúplný alebo mu chýba ďalšia časť.	Archive incomplete or missing a volume.	Archiv unvollständig oder Teil fehlt.	Archive incomplète ou volume manquant.	Archivo incompleto o falta un volumen.	Архів неповний або бракує частини.	Архив неполный или отсутствует часть.
+Archív je neúplný, poškodený alebo používa nepodporovaný spôsob kompresie. 	Archive incomplete, damaged or unsupported. 	Archiv unvollständig, beschädigt oder nicht unterstützt. 	Archive incomplète, endommagée ou non prise en charge. 	Archivo incompleto, dañado o incompatible. 	Архів неповний, пошкоджений або не підтримується. 	Архив неполный, повреждён или не поддерживается. 
+Odkazy v archíve nie sú podporované: 	Links in archives are unsupported: 	Links im Archiv werden nicht unterstützt: 	Liens dans les archives non pris en charge : 	No se admiten enlaces en archivos: 	Посилання в архівах не підтримуються: 	Ссылки в архивах не поддерживаются: 
+Predvolená aplikácia Windowsu	Windows default app	Windows-Standard-App	Application par défaut de Windows	Aplicación predeterminada de Windows	Типова програма Windows	Приложение Windows по умолчанию
+Vyberte existujúci program s príponou .exe.	Select an existing .exe file.	Vorhandene EXE-Datei auswählen.	Sélectionnez un fichier .exe existant.	Selecciona un archivo .exe existente.	Виберіть наявний файл .exe.	Выберите существующий файл .exe.
+Uložená aplikácia už nie je dostupná.	Saved app unavailable.	Gespeicherte App nicht verfügbar.	Application enregistrée indisponible.	Aplicación guardada no disponible.	Збережена програма недоступна.	Сохранённое приложение недоступно.
+Príkaz už používa iná inštalácia.	Another installation owns this command.	Eine andere Installation verwendet diesen Befehl.	Une autre installation utilise cette commande.	Otra instalación usa este comando.	Цю команду використовує інша інсталяція.	Команда используется другой установкой.
+Chýba pôvodné nastavenie priečinkov.	Previous folder setting missing.	Bisherige Ordnereinstellung fehlt.	Réglage précédent introuvable.	Falta el ajuste anterior.	Попереднє налаштування відсутнє.	Предыдущая настройка отсутствует.
+Neznámy formát nastavenia.	Unknown setting format.	Unbekanntes Einstellungsformat.	Format du paramètre inconnu.	Formato de ajuste desconocido.	Невідомий формат налаштування.	Неизвестный формат настройки.
+Typ: 	Type: 	Typ: 	Type: 	Tipo: 	Тип: 	Тип: 
+ z 	 of 	 von 	 sur 	 de 	 з 	 из 
+\nKapacita: 	\nCapacity: 	\nKapazität: 	\nCapacité : 	\nCapacidad: 	\nМісткість: 	\nЁмкость: 
+\n\nTyp   	\n\nType   	\n\nTyp   	\n\nType   	\n\nTipo   	\n\nТип   	\n\nТип   
+\nCesta   	\nPath   	\nPfad   	\nChemin   	\nRuta   	\nШлях   	\nПуть   
+-kópia	-copy	-Kopie	-copie	-copia	-копія	-копия
+Použiť pre všetky	Apply to all	Für alle übernehmen	Appliquer à tous	Aplicar a todos	Застосувати до всіх	Применить ко всем
+Použiť voľbu na všetky ďalšie konflikty v tejto dávke.	Use this choice for all remaining conflicts in this batch.	Diese Auswahl für alle weiteren Konflikte in diesem Vorgang übernehmen.	Appliquer ce choix à tous les conflits restants de cette opération.	Aplicar esta opción a todos los conflictos restantes de esta operación.	Застосувати цей вибір до всіх наступних конфліктів цієї операції.	Применить этот выбор ко всем оставшимся конфликтам этой операции.
+Ďalšie položky dostanú rovnaký názov s číslom a zachovajú si príponu.	Other items will use this name with a number and keep their own extensions.	Weitere Elemente erhalten diesen Namen mit einer Nummer und behalten ihre Dateiendung.	Les autres éléments porteront ce nom suivi d’un numéro et conserveront leur extension.	Los demás elementos usarán este nombre con un número y conservarán su extensión.	Інші елементи отримають цю назву з номером і збережуть своє розширення.	Остальные элементы получат это имя с номером и сохранят своё расширение.
+Položka už existuje	Item already exists	Element bereits vorhanden	Cet élément existe déjà	El elemento ya existe	Елемент уже існує	Элемент уже существует
+Zdroj	Source	Quelle	Source	Origen	Джерело	Источник
+Cieľ	Destination	Ziel	Destination	Destino	Призначення	Назначение
+Názov kópie	Copy name	Name der Kopie	Nom de la copie	Nombre de la copia	Назва копії	Имя копии
+Nový názov	New name	Neuer Name	Nouveau nom	Nuevo nombre	Нова назва	Новое имя
+Prepísať	Overwrite	Überschreiben	Remplacer	Sobrescribir	Перезаписати	Перезаписать
+Preskočiť	Skip	Überspringen	Ignorer	Omitir	Пропустити	Пропустить
+Uložiť kópiu	Save a copy	Kopie speichern	Enregistrer une copie	Guardar una copia	Зберегти копію	Сохранить копию
+Preskočené:	Skipped:	Übersprungen:	Éléments ignorés :	Omitidos:	Пропущено:	Пропущено:
+Túto položku nemožno prepísať.	This item cannot be overwritten.	Dieses Element kann nicht überschrieben werden.	Impossible de remplacer cet élément.	No se puede sobrescribir este elemento.	Цей елемент неможливо перезаписати.	Этот элемент нельзя перезаписать.
+Prepísaním sa priečinky zlúčia. Nahradia sa iba súbory s rovnakým názvom.	Overwriting merges the folders. Only files with matching names will be replaced.	Beim Überschreiben werden die Ordner zusammengeführt. Nur gleichnamige Dateien werden ersetzt.	Les dossiers seront fusionnés. Seuls les fichiers de même nom seront remplacés.	Al sobrescribir se combinarán las carpetas. Solo se reemplazarán los archivos con el mismo nombre.	Папки буде об’єднано. Буде замінено лише файли з однаковими назвами.	Папки будут объединены. Будут заменены только файлы с одинаковыми именами.

@@ -1,0 +1,22 @@
+# Local builds and releases
+*.exe
+*.pdb
+*.tmp
+/dist/
+/bin/
+/obj/
+/Priecinok.ico
+
+# Test runs and local settings
+/FeatureTest-*/
+/View-*/
+__pycache__/
+.vs/
+.vscode/
+*.user
+*.log
+session.xml
+.env
+.env.*
+Thumbs.db
+Desktop.ini
