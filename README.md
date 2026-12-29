@@ -14,6 +14,13 @@ The executable is unsigned. Each release includes a SHA-256 checksum for the ZIP
 
 ## Working with files
 
+- **Tabs** belong to each pane. Click **+** to duplicate the current location, or right-click a folder to open it in a new tab. Scroll the tab strip with the mouse wheel. FileHelm restores the tabs on startup.
+- **Single pane** in View hides the other pane without closing its tabs. Press **F11** again to return to both panes.
+- **Drag and drop** files between panes, onto a folder, or between FileHelm and the Windows desktop. When dropping into FileHelm, hold Ctrl to copy or Shift to move. The default is move on the same drive and copy across drives.
+- **Transfers** show progress, transfer speed and an estimated time remaining for copies. Pause, resume or cancel from the bottom bar. Cancelling leaves completed files in place. Moves within a drive can finish immediately.
+- **Quick preview** opens text, images, PDF files, video and audio with Space. Media support depends on Windows codecs. Text previews show up to 128 Ki characters.
+- **Batch rename** several selected items with F2. Use `{name}`, `{n}` and `{date}` for the base name, number and modification date. Extensions are kept. Review the proposed names before applying changes.
+- **Browse archives** by opening a ZIP, RAR or 7z file. Enter opens a folder, Backspace goes up and Space previews a file up to 128 MiB using a temporary copy. Select entries and click Extract to unpack only those paths under a new folder. Solid archives can require decoding preceding entries.
 - **Switch drives** by clicking a drive icon above the address bar. Each pane highlights its own current drive. Press **Alt+Left** to return to the previous folder.
 - **Navigate** with clickable paths and subfolder menus. Pin files or folders to Favorites and reopen both panes where you left off.
 - **Find and compare** files by name, type, size or modification date. Folder sizes are calculated in the background. Drive roots show space used and total capacity.
@@ -26,6 +33,10 @@ The executable is unsigned. Each release includes a SHA-256 checksum for the ZIP
 | Keys | Action |
 | --- | --- |
 | Ctrl+Tab | Switch panes |
+| Ctrl+T / Ctrl+W | New tab / close tab |
+| Ctrl+Page Up / Ctrl+Page Down | Previous / next tab |
+| F11 | Switch between one and two panes |
+| Space | Open or close a preview |
 | Ctrl+L | Edit the path |
 | Ctrl+F / Ctrl+Shift+F | Filter this folder / search subfolders |
 | F2 | Rename |
@@ -37,11 +48,13 @@ The executable is unsigned. Each release includes a SHA-256 checksum for the ZIP
 
 ## Settings and removal
 
+FileHelm checks the public GitHub release feed at startup. Disable the check or run it manually in **Settings**. Only after confirmation does FileHelm download an update, verify its SHA-256 against the GitHub release metadata, replace the executable and restart. The application folder must be writable. The old executable is retained as a `.bak` file. Other files in the portable distribution are not replaced.
+
 FileHelm saves your session in `%LOCALAPPDATA%\FileHelm\session.xml`. Opening folders in FileHelm by default is optional and applies to the current Windows user. If you enabled it, **restore the previous folder handler in Settings before moving or deleting the executable**. Then close FileHelm and remove its folder.
 
 ## Build and test
 
-On Windows with .NET Framework 4.8, open PowerShell in the project directory and run
+On Windows with .NET Framework 4.8 and the Windows 10 or 11 SDK (for the PDF APIs), open PowerShell in the project directory and run
 
 ```powershell
 .\Zostav.ps1

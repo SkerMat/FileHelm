@@ -24,9 +24,9 @@ using System.Windows.Threading;
 
 [assembly: AssemblyTitle("FileHelm")]
 [assembly: AssemblyProduct("FileHelm")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
-[assembly: AssemblyInformationalVersion("1.1.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyInformationalVersion("1.2.0")]
 [assembly: AssemblyDescription("Dvojpanelový správca súborov")]
 
 namespace FileHelm
@@ -125,6 +125,7 @@ namespace FileHelm
             {
                 var app = new Application();
                 var explorer = new Explorer(args);
+                explorer.window.ContentRendered += delegate { explorer.StartUpdateCheck(); };
                 app.Run(explorer.window);
             }
             catch (Exception error)
@@ -259,7 +260,7 @@ namespace FileHelm
             window.Deactivated += delegate { preferences.Visibility = themePanel.Visibility = viewPanel.Visibility = Visibility.Collapsed; };
             ApplyTheme(session.Glass ? Theme.Glass : session.Light ? Theme.Light : Theme.Dark);
             UpdateHiddenButton();
-            var switchPanel = AddButton(commands, "SwapIcon", null, null, SwitchPane);
+            switchPanel = AddButton(commands, "SwapIcon", null, null, SwitchPane);
             switchPanel.ToolTip = I18n.T("Prepnúť aktívny panel (Ctrl + Tab)");
             AutomationProperties.SetName(switchPanel, I18n.T("Prepnúť aktívny panel"));
             rename = AddButton(commands, null, I18n.T("Premenovať"), "F2", Rename);
@@ -285,6 +286,9 @@ namespace FileHelm
                 slider.ValueChanged += delegate { if (!updatingView) ApplyFileView(CurrentFileView()); };
             ApplyFileView(session.FileList ?? new FileListSettings());
             Activate(session.RightActive ? right : left);
+            SetupUpdates(session);
+            SetupTransferBar();
+            Find<CheckBox>("SinglePane").Click += delegate { SetSinglePane(!singlePane); };
 
             string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
@@ -303,9 +307,12 @@ namespace FileHelm
 
             window.Loaded += delegate
             {
+                left.RestoreTabs(session.LeftTabs, session.LeftTab);
+                right.RestoreTabs(session.RightTabs, session.RightTab);
                 left.Restore(args.Length > 0 ? args[0] : null, session.Left, Directory.Exists(home) ? home : Environment.CurrentDirectory);
                 right.Restore(args.Length > 1 ? args[1] : null, session.Right, Directory.Exists(documents) ? documents : Environment.CurrentDirectory);
                 if (args.Length != 0) Activate(left);
+                SetSinglePane(session.SinglePane);
                 active.Files.Focus();
             };
         }
@@ -793,6 +800,7 @@ namespace FileHelm
 
         void SwitchPane()
         {
+            if (singlePane) return;
             Activate(Other(active));
             active.Files.Focus();
         }
@@ -802,10 +810,10 @@ namespace FileHelm
             if (active == null) return;
             var selected = active.Selected();
             bool ready = !working && active.Ready;
-            copy.IsEnabled = move.IsEnabled = ready && Other(active).Ready && selected.Length > 0;
+            copy.IsEnabled = move.IsEnabled = !singlePane && ready && Other(active).Ready && selected.Length > 0;
             newFolder.IsEnabled = ready;
             permanent.IsEnabled = delete.IsEnabled = zip.IsEnabled = ready && selected.Length > 0;
-            rename.IsEnabled = ready && selected.Length == 1;
+            rename.IsEnabled = ready && selected.Length > 0;
             extract.IsEnabled = ready && selected.Length > 0 && selected.All(row => row.IsArchive);
         }
 
@@ -847,7 +855,12 @@ namespace FileHelm
             }
             var modifiers = Keyboard.Modifiers;
             bool editing = Keyboard.FocusedElement is TextBox;
-            if (modifiers == ModifierKeys.Alt && key == Key.Left) active.Back();
+            if (modifiers == ModifierKeys.None && key == Key.F11 && !e.IsRepeat) SetSinglePane(!singlePane);
+            else if (modifiers == ModifierKeys.Control && key == Key.T) active.NewTab(null);
+            else if (modifiers == ModifierKeys.Control && key == Key.W) active.CloseTab(active.TabIndex);
+            else if (modifiers == ModifierKeys.Control && (key == Key.PageDown || key == Key.PageUp)) active.NextTab(key == Key.PageDown ? 1 : -1);
+            else if (modifiers == ModifierKeys.None && key == Key.Space && !e.IsRepeat && active.Files.IsKeyboardFocusWithin) active.PreviewSelection();
+            else if (modifiers == ModifierKeys.Alt && key == Key.Left) active.Back();
             else if (modifiers == ModifierKeys.Alt && key == Key.Right) active.Forward();
             else if (modifiers == ModifierKeys.Alt && key == Key.Up) active.Up();
             else if (!editing && modifiers == ModifierKeys.Alt && key == Key.Enter) active.ShowProperties();
@@ -899,6 +912,7 @@ namespace FileHelm
                 string message = await completion.Task;
                 Status(message);
             }
+            catch (OperationCanceledException) { Status(I18n.T("Prenos bol zrušený.")); }
             catch (Exception error)
             {
                 Status(I18n.T("Operácia sa nedokončila."));
@@ -919,7 +933,7 @@ namespace FileHelm
             string target = System.IO.Path.Combine(destination, System.IO.Path.GetFileName(source));
             try
             {
-                target = FileOperations.Transfer(source, destination, move, resolve);
+                target = FileOperations.TransferTracked(source, destination, move, resolve, progress);
                 if (target == null) return false;
                 if (move) UpdateFavorites(source, target);
                 return true;
@@ -946,6 +960,7 @@ namespace FileHelm
             foreach (var item in items)
             {
                 try { if (operation(item)) complete++; else skipped++; }
+                catch (OperationCanceledException) { throw; }
                 catch (Exception error) { errors.Add(name(item) + "  ·  " + error.Message); }
             }
             string result = summary + " " + complete;
@@ -960,14 +975,11 @@ namespace FileHelm
         {
             var items = active.Selected();
             var destination = Other(active);
-            if (working || !active.Ready || !destination.Ready || items.Length == 0) return;
+            if (singlePane || working || !active.Ready || !destination.Ready || items.Length == 0) return;
             string folder = destination.Folder;
             string action = moving ? I18n.T("Presunúť") : I18n.T("Kopírovať");
             if (!Dialog(action + I18n.T(" do druhého panela"), I18n.T("Počet položiek: ") + items.Length + Environment.NewLine + folder, action)) return;
-            var resolve = BatchResolver(items.Length);
-            Run(moving ? I18n.T("Presúvam položky…") : I18n.T("Kopírujem položky…"), () => ProcessItems(items,
-                row => row.Name, row => TransferItem(row.FullPath, folder, moving, resolve),
-                moving ? I18n.T("Presunuté položky:") : I18n.T("Skopírované položky:")));
+            StartTransfer(items.Select(row=>row.FullPath).ToArray(),folder,moving,null);
         }
 
         void CreateFolder()
@@ -987,7 +999,8 @@ namespace FileHelm
         void Rename()
         {
             var items = active.Selected();
-            if (working || !active.Ready || items.Length != 1) return;
+            if (working || !active.Ready || items.Length == 0) return;
+            if (items.Length > 1) { BatchRename(items); return; }
             var item = items[0];
             string name = Prompt(I18n.T("Premenovať položku"), item.FullPath, item.Name, I18n.T("Premenovať"));
             if (name == null || name == item.Name) return;
@@ -1077,25 +1090,14 @@ namespace FileHelm
             {
                 var transfer = TransferClipboard.FromClipboard();
                 if (transfer == null) { Status(I18n.T("Schránka neobsahuje súbory.")); return; }
-                string folder = active.Folder;
-                Run(I18n.T("Vkladám položky…"), () => PasteItems(transfer, folder), delegate
-                {
-                    try { transfer.Finish(); }
-                    catch (ExternalException) { Status(I18n.T("Schránka je momentálne nedostupná. Skús to znova.")); }
-                });
+                StartTransfer(transfer.Paths,active.Folder,transfer.Move,transfer);
             }
             catch (Exception error) { Status(error.Message); }
         }
 
         string PasteItems(TransferClipboard transfer, string folder)
         {
-            var resolve = BatchResolver(transfer.Paths.Length);
-            return ProcessItems(transfer.Paths, path => path, path =>
-            {
-                if (!TransferItem(path, folder, transfer.Move, resolve)) return false;
-                transfer.Completed(path);
-                return true;
-            }, I18n.T("Vložené položky:"));
+            return TransferBatch(transfer.Paths,folder,transfer.Move,transfer);
         }
 
         static string ConflictDetails(string path)
@@ -1386,7 +1388,7 @@ namespace FileHelm
             return FileOperations.Normalize(System.IO.Path.Combine(folder ?? Environment.CurrentDirectory, path));
         }
 
-        sealed class Pane
+        sealed partial class Pane
         {
             const double BreadcrumbArrowWidth = 19;
             readonly Explorer app;
@@ -1483,6 +1485,7 @@ namespace FileHelm
                 };
                 root.PreviewMouseDown += delegate { app.Activate(this); };
                 root.GotKeyboardFocus += delegate { app.Activate(this); };
+                SetupWorkspace();
 
                 addressBar.SizeChanged += delegate { BuildBreadcrumbs(); };
                 addressBar.MouseLeftButtonDown += delegate(object sender, MouseButtonEventArgs e)
@@ -1695,6 +1698,8 @@ namespace FileHelm
                 menu.Resources.MergedDictionaries.Add(app.window.Resources);
                 MenuItem open = Menu(menu, "OpenIcon", I18n.T("Otvoriť"), "Enter", OpenSelection, "Accent");
                 open.FontWeight = FontWeights.SemiBold;
+                var tab = Menu(menu, "NewIcon", I18n.T("Otvoriť na novej karte"), null, delegate { NewTab(Selected()[0].FullPath); });
+                var preview = Menu(menu, "EyeIcon", I18n.T("Náhľad"), I18n.T("Medzerník"), PreviewSelection);
                 MenuItem openWith = Menu(menu, "OpenWithIcon", I18n.T("Otvoriť v programe…"), null, OpenWith);
                 MenuItem favorite = Menu(menu, "StarIcon", I18n.T("Pridať medzi obľúbené"), null, app.ToggleFavorites);
                 menu.Items.Add(new Separator { Style = app.Style("MenuDivider") });
@@ -1717,13 +1722,17 @@ namespace FileHelm
                     var items = Selected();
                     paste.IsEnabled = Ready && !app.working;
                     open.IsEnabled = clip.IsEnabled = cut.IsEnabled = delete.IsEnabled = pack.IsEnabled = paste.IsEnabled && items.Length > 0;
-                    rename.IsEnabled = open.IsEnabled && items.Length == 1;
+                    rename.IsEnabled = open.IsEnabled;
+                    rename.Header = items.Length > 1 ? I18n.T("Hromadné premenovanie") : I18n.T("Premenovať");
+                    tab.Visibility = items.Length == 1 && items[0].IsDirectory ? Visibility.Visible : Visibility.Collapsed;
+                    preview.Visibility = items.Length == 1 && !items[0].IsDirectory ? Visibility.Visible : Visibility.Collapsed;
+                    tab.IsEnabled = preview.IsEnabled = open.IsEnabled;
                     erase.IsEnabled = favorite.IsEnabled = open.IsEnabled;
                     favorite.Header = items.Length > 0 && items.All(i => app.IsFavorite(i.FullPath))
                         ? I18n.T("Odobrať z obľúbených") : I18n.T("Pridať medzi obľúbené");
                     openWith.Visibility = items.Length == 1 && !items[0].IsDirectory ? Visibility.Visible : Visibility.Collapsed;
                     openWith.IsEnabled = rename.IsEnabled && openWith.Visibility == Visibility.Visible;
-                    properties.IsEnabled = rename.IsEnabled;
+                    properties.IsEnabled = rename.IsEnabled && items.Length == 1;
                     unpack.IsEnabled = open.IsEnabled && items.All(item => item.IsArchive);
                     unpack.Header = items.Length > 1 ? I18n.T("Rozbaliť archívy…") : I18n.T("Rozbaliť archív…");
                 };
@@ -1963,6 +1972,7 @@ namespace FileHelm
                 var selected = Files.SelectedItem as FileRow;
                 if (!Ready || selected == null) return;
                 if (selected.IsDirectory) Go(selected.FullPath);
+                else if (selected.IsArchive) app.BrowseArchive(selected.FullPath);
                 else
                 {
                     try { app.OpenFile(selected); }
@@ -2169,7 +2179,8 @@ namespace FileHelm
                 string filter = restore != null ? (restore.Query ?? "").Trim() : navigating ? "" : query.Text.Trim();
                 bool hidden = app.showHidden;
                 bool search = filter.Length > 0 && (restore != null ? restore.Deep : !navigating && deep);
-                var keep = navigating ? new string[0] : Selected().Select(row => row.FullPath).ToArray();
+                var keep = !navigating ? Selected().Select(row => row.FullPath).ToArray() :
+                    restore != null && tabs.Count > 0 ? tabs[TabIndex].Selection : new string[0];
                 itemsInfo.Text = search ? I18n.T("Vyhľadávam…") : I18n.T("Načítavam…");
                 usage.Visibility = Visibility.Collapsed;
                 if (listing == null) ShowEmpty(I18n.T("Načítavam priečinok…"));
@@ -2188,6 +2199,7 @@ namespace FileHelm
                     if (navigating)
                     {
                         Folder = folder;
+                        RenderTabs();
                         HighlightDrive();
                         addressBar.ToolTip = Folder;
                         BuildBreadcrumbs();

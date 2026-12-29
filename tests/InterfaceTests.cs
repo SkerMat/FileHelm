@@ -28,9 +28,9 @@ class InterfaceTests {
    var b=(ButtonBase)w.FindName(name)??(ButtonBase)Field(name);
    b.GetType().GetMethod("OnClick",Flags).Invoke(b,null);Pause(160);
  }
- static void Start(){
+ static void Start(bool restore=false){
    var a=SystemParameters.WorkArea;
-   app=Activator.CreateInstance(asm.GetType("FileHelm.Explorer"),Flags,null,new object[]{new[]{Path.Combine(dir,"Projekty"),Path.Combine(dir,"Dokumenty")}},null);
+   app=Activator.CreateInstance(asm.GetType("FileHelm.Explorer"),Flags,null,new object[]{restore?new string[0]:new[]{Path.Combine(dir,"Projekty"),Path.Combine(dir,"Dokumenty")}},null);
    w=(Window)Field("window");w.WindowStartupLocation=WindowStartupLocation.Manual;w.Left=a.Left+60;w.Top=a.Top+20;w.Width=w.MinWidth;w.Height=w.MinHeight;w.ShowInTaskbar=false;
     Application.Current.MainWindow=w;w.Show();w.Activate();Pause(500);
  }
@@ -249,6 +249,110 @@ class InterfaceTests {
     Console.WriteLine("PASS all conflict buttons, close, rename validation, mixed cut batch, pending clipboard items");
  }
 
+ static void TestModal(Action launch,Func<Window,bool> inspect,string label) {
+    bool passed=false;
+    Exception error=null;
+    var timer=new DispatcherTimer { Interval=TimeSpan.FromMilliseconds(110) };
+    int calls=0;
+    timer.Tick+=delegate {
+       var dialog=w.OwnedWindows.Cast<Window>().FirstOrDefault(d=>d.IsVisible);
+       if(dialog==null)return;
+       try{
+         if(++calls<55 && !inspect(dialog))return;
+         passed=calls<55;
+         if(!passed) Console.WriteLine("Timeout "+string.Join(" | ",Children<TextBlock>(dialog).Select(x=>x.Text)));
+       } catch(Exception e){error=e;}
+       timer.Stop();if(dialog.IsVisible)dialog.Close();
+    };
+    timer.Start();launch();timer.Stop();
+    if(error!=null)throw error;
+    Verify(passed,label);Console.WriteLine("PASS "+label);
+ }
+ static void Drops(string source){
+    var file=Path.Combine(source,"Drag.txt");
+    File.WriteAllText(file,"dropped");
+    var target=Files("right");
+    var destination=Path.Combine(dir,"Dokumenty","Drag.txt");
+    var data=new DataObject(DataFormats.FileDrop,new[]{file});
+    var args=(DragEventArgs)Activator.CreateInstance(typeof(DragEventArgs),Flags,null,
+       new object[]{data,DragDropKeyStates.ControlKey,DragDropEffects.Copy|DragDropEffects.Move,target,new Point(4,4)},null);
+    args.RoutedEvent=DragDrop.PreviewDropEvent;
+    target.RaiseEvent(args);
+    for(int i=0;i<100 && (bool)Field("working");i++)Pause(50);
+    Verify(args.Handled && File.Exists(file) && File.ReadAllText(destination)=="dropped","drop via pane");
+    File.Delete(destination);
+    var left=Files("left");
+    var item=(ListViewItem)left.ItemContainerGenerator.ContainerFromIndex(0);
+    var nested=(string)item.Content.GetType().GetProperty("FullPath").GetValue(item.Content,null);
+    Verify(Directory.Exists(nested) && nested.StartsWith(dir+Path.DirectorySeparatorChar),"fixture for drop onto folder");
+    args=(DragEventArgs)Activator.CreateInstance(typeof(DragEventArgs),Flags,null,
+       new object[]{data,DragDropKeyStates.ShiftKey,DragDropEffects.Copy|DragDropEffects.Move,item,new Point(5,5)},null);
+    args.RoutedEvent=DragDrop.PreviewDropEvent;
+    item.RaiseEvent(args);
+    for(int i=0;i<100 && (bool)Field("working");i++)Pause(50);
+    var moved=Path.Combine(nested,Path.GetFileName(file));
+    Verify(!File.Exists(file) && File.ReadAllText(moved)=="dropped","move onto nested folder");
+    File.Delete(moved); Call("Activate",Field("left"));
+    Console.WriteLine("PASS WPF drop to opposite pane and move onto folder");
+ }
+ static void ExtraFeatures(string source){
+    var pane=Field("left");
+    var ptype=pane.GetType();
+    Func<string> folder=()=>(string)ptype.GetProperty("Folder",Flags).GetValue(pane,null);
+    Action<string,object[]> run=(method,values)=>{ptype.GetMethod(method,Flags).Invoke(pane,values);Pause(300);};
+    var extra=Path.Combine(dir,"Dokumenty");
+    run("NewTab",new object[]{extra});
+    Verify(folder()==extra,"new tab path");
+    run("NextTab",new object[]{-1});
+    Verify(folder()==source,"tab return");
+    run("NextTab",new object[]{1});
+    Call("SetSinglePane",true);
+    Verify(!Find<ContentPresenter>("RightHost").IsVisible && !((Button)Field("move")).IsEnabled,"single pane hides target");
+    Find<CheckBox>("AutoUpdates").IsChecked=false;
+    w.Close();Pause(180);Start(true);pane=Field("left");
+    Verify((bool)Field("singlePane") && folder()==extra && Find<CheckBox>("AutoUpdates").IsChecked==false,"restore view, tabs and update choice");
+    Call("SetSinglePane",false);
+    run("CloseTab",new object[]{1});
+    Verify(folder()==source && Find<ContentPresenter>("RightHost").IsVisible,"restore other pane and close tab");
+    Find<CheckBox>("AutoUpdates").IsChecked=true;
+    Console.WriteLine("PASS tabs, single pane and session persistence");
+    TestModal(()=>Call("OfferUpdate","v1.3.0"),d=>Children<TextBlock>(d).Any(t=>t.Text.Contains("v1.3.0"))
+        && Children<Button>(d).Any(b=>object.Equals(b.Content,"Update") && !b.IsDefault),"update offer and dismissal");
+    string txt=Path.Combine(dir,"Preview.txt");
+    File.WriteAllText(txt,"sample text");
+    TestModal(()=>Call("PreviewFile",txt,null),d=>Children<TextBox>(d).Any(b=>b.Text=="sample text" && b.IsReadOnly),"text preview");
+    string png=Path.Combine(dir,"Preview.png");
+    var bitmap=System.Windows.Media.Imaging.BitmapSource.Create(2,2,96,96,PixelFormats.Bgra32,null,new byte[16],8);
+    var enc=new System.Windows.Media.Imaging.PngBitmapEncoder();
+    enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
+    using(var file=File.Create(png))enc.Save(file);
+    TestModal(()=>Call("PreviewFile",png,null),d=>Children<Image>(d).Any(b=>b.Source!=null),"image preview");
+    string pdf=Path.Combine(dir,"Preview.pdf");
+    string document="%PDF-1.4\n", xref="xref\n0 4\n0000000000 65535 f \n";
+    int i=0;
+    foreach(var obj in new[]{"/Type /Catalog /Pages 2 0 R","/Type /Pages /Kids [3 0 R] /Count 1","/Type /Page /Parent 2 0 R /Resources << >> /MediaBox [0 0 250 400]"}){
+       xref+=document.Length.ToString("D10")+" 00000 n \n";
+       document+=(++i)+" 0 obj\n<< "+obj+" >>\nendobj\n";
+    }
+    File.WriteAllText(pdf,document+xref+"trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n"+document.Length+"\n%%EOF\n",System.Text.Encoding.ASCII);
+    TestModal(()=>Call("PreviewFile",pdf,null),d=>Children<Image>(d).Any(b=>b.Source!=null),"Windows PDF preview");
+    string wav=Path.Combine(dir,"Preview.wav");
+    using(var writer=new BinaryWriter(File.Create(wav))){
+       writer.Write(0x46464952);writer.Write(32036);writer.Write(0x45564157);writer.Write(0x20746d66);writer.Write(16);writer.Write(65537);
+       writer.Write(8000);writer.Write(16000);writer.Write((short)2);writer.Write((short)16);writer.Write(0x61746164);writer.Write(32000);writer.Write(new byte[32000]);
+    }
+    TestModal(()=>Call("PreviewFile",wav,null),d=>Children<MediaElement>(d).Any(m=>m.NaturalDuration.HasTimeSpan),"audio preview");
+    var video=Environment.GetEnvironmentVariable("FILEHELM_TEST_VIDEO");
+    if(!string.IsNullOrEmpty(video)) TestModal(()=>Call("PreviewFile",video,null),d=>Children<MediaElement>(d).Any(m=>m.HasVideo && m.NaturalVideoWidth>0),"video preview");
+    string zip=Path.Combine(dir,"Preview.zip");
+    using(var z=System.IO.Compression.ZipFile.Open(zip,System.IO.Compression.ZipArchiveMode.Create))z.CreateEntry("docs/foo.txt");
+    TestModal(()=>Call("BrowseArchive",zip),d=>Children<ListView>(d).Any(l=>l.Items.Count==1 && l.SelectedItem!=null),"archive browser");
+    var selection=Files("left");
+    selection.SelectedIndex=0;selection.SelectedItems.Add(selection.Items[1]);
+    TestModal(()=>Call("Rename"),d=>Children<ListView>(d).Any(l=>l.Items.Count==2) && Children<TextBox>(d).Count()==4,"batch rename preview");
+    selection.UnselectAll();
+    Drops(source);
+ }
  [STAThread] static int Main(string[] args){
    ToolTipService.InitialShowDelayProperty.OverrideMetadata(typeof(FrameworkElement),new FrameworkPropertyMetadata(60000));
    new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
@@ -266,7 +370,7 @@ class InterfaceTests {
         File.WriteAllBytes(Path.Combine(dir,"Dokumenty",n),new byte[n.Length*131]);
      }
 
-     Start();
+     Start();ExtraFeatures(projects);
 
 var list=Files("left"); Console.WriteLine("Language "+w.Language);Verify(w.Language.IetfLanguageTag.ToLowerInvariant()=="en-gb","English default");
      list.SelectedIndex=0;list.SelectedItems.Add(list.Items[4]);Call("ToggleFavorites");

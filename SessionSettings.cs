@@ -50,6 +50,12 @@ namespace FileHelm
 
         public PanelSettings Left { get; set; }
         public PanelSettings Right { get; set; }
+        public PanelSettings[] LeftTabs { get; set; }
+        public PanelSettings[] RightTabs { get; set; }
+        public int LeftTab { get; set; }
+        public int RightTab { get; set; }
+        public bool SinglePane { get; set; }
+        public bool CheckUpdates { get; set; }
         public string[] Expanded { get; set; }
         public PreferredProgram[] Programs { get; set; }
         public bool Light { get; set; }
@@ -67,6 +73,7 @@ namespace FileHelm
         public SessionSettings()
         {
             GlassTransparency = 65;
+            CheckUpdates = true;
             GlassBlur = -1; // Older sessions used clear glass only at maximum transparency.
         }
         public bool ShowHidden { get; set; }

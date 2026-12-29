@@ -41,14 +41,19 @@ namespace FileHelm
             }
         }
 
-        internal static void Extract(string archivePath, string destination, string extension)
+        internal static void Extract(string archivePath, string destination, string extension, Func<string,bool> include)
         {
-            ReadArchive(archivePath, destination, extension);
+            ReadArchive(archivePath, destination, extension, include, null);
+        }
+
+        internal static void List(string path, Action<string,bool,long> add)
+        {
+            ReadArchive(path,null,Path.GetExtension(path).ToLowerInvariant(),null,add);
         }
 
         // Install the resolver before the JIT binds the first SharpCompress type.
         [MethodImpl(MethodImplOptions.NoInlining)]
-        static void ReadArchive(string archivePath, string destination, string extension)
+        static void ReadArchive(string archivePath, string destination, string extension, Func<string,bool> include, Action<string,bool,long> add)
         {
             string Encrypted = I18n.T("Archívy chránené heslom zatiaľ nie sú podporované.");
             try
@@ -60,17 +65,26 @@ namespace FileHelm
                 {
                     if (archive.Entries.Any(entry => entry.IsEncrypted)) throw new NotSupportedException(Encrypted);
                     if (!archive.IsComplete) throw new InvalidDataException(I18n.T("Archív je neúplný alebo mu chýba ďalšia časť."));
+                    if(add!=null)
+                    {
+                        foreach(var entry in archive.Entries)
+                        {
+                            CheckLink(entry);
+                            add(entry.Key,entry.IsDirectory,entry.Size);
+                        }
+                        return;
+                    }
                     var buffer = new byte[81920];
                     if (extension == ".rar" && !archive.IsSolid)
                     {
                         foreach (var entry in archive.Entries)
-                            ExtractEntry(entry, entry.OpenEntryStream, destination, buffer);
+                            if(include==null || include(entry.Key)) ExtractEntry(entry, entry.OpenEntryStream, destination, buffer);
                         return;
                     }
                     // A sequential reader decodes solid archives only once.
                     using (var reader = archive.ExtractAllEntries())
                         while (reader.MoveToNextEntry())
-                            ExtractEntry(reader.Entry, reader.OpenEntryStream, destination, buffer);
+                            if(include==null || include(reader.Entry.Key)) ExtractEntry(reader.Entry, reader.OpenEntryStream, destination, buffer);
                 }
             }
             catch (CryptographicException error) { throw new NotSupportedException(Encrypted, error); }
@@ -80,11 +94,17 @@ namespace FileHelm
             }
         }
 
-        static void ExtractEntry(IEntry entry, Func<Stream> open, string destination, byte[] buffer)
+        static void CheckLink(IEntry entry)
         {
             var rar = entry as RarEntry;
             if (entry.LinkTarget != null || (rar != null && rar.IsRedir))
                 throw new InvalidDataException(I18n.T("Odkazy v archíve nie sú podporované: ") + entry.Key);
+        }
+
+        static void ExtractEntry(IEntry entry, Func<Stream> open, string destination, byte[] buffer)
+        {
+            CheckLink(entry);
+            var rar = entry as RarEntry;
             string path = FileOperations.PrepareEntry(destination, entry.Key, entry.IsDirectory, entry.Size);
             if (path == null) return;
             // RAR streams verify their own checksum, which may be BLAKE2sp instead of CRC-32.

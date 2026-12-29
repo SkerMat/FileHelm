@@ -20,7 +20,15 @@ class ZipDriver {
        Console.WriteLine(ops.GetMethod("Compress",Flags).Invoke(null,new object[]{items,args[2],args[3]}));
      }else if(args[1]=="unpack"){
        Console.WriteLine(ops.GetMethod("Extract",Flags).Invoke(null,new object[]{args[3],args[2]}));
-     }else throw new ArgumentException("Expected pack or unpack");
+     }else if(args[1]=="browse"){
+       var member=asm.GetType("FileHelm.ArchiveMember",true);
+       var members=(Array)member.GetMethod("Index",Flags).Invoke(null,new object[]{args[3]});
+       object match=null;
+       foreach(object entry in members) if((string)member.GetField("Key",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(entry)==args[4])match=entry;
+       if(match==null)throw new Exception("missing entry");
+       var include=Delegate.CreateDelegate(typeof(Func<string,bool>),match,member.GetMethod("Includes",BindingFlags.Instance|BindingFlags.NonPublic));
+       Console.WriteLine(ops.GetMethod("ExtractSelected",Flags).Invoke(null,new object[]{args[3],args[2],include}));
+     }else throw new ArgumentException("Expected pack, unpack or browse");
      return 0;
    }catch(Exception e){Console.Error.WriteLine(e.GetBaseException());return 1;}
  }

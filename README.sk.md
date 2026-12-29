@@ -12,6 +12,14 @@ Pri prvom spustení FileHelm prevezme poslednú reláciu aplikácie Priečinok, 
 
 ## Používanie
 
+- **Karty** má každý panel samostatné. Kliknutím na **+** otvoríte aktuálny priečinok na novej karte. Ďalší priečinok môžete otvoriť na novej karte aj cez pravé tlačidlo. Rad kariet sa posúva kolieskom myši. Pri ďalšom spustení sa karty obnovia.
+- **Zobrazenie → Jeden panel** skryje druhý panel a zachová jeho karty. Oba panely opäť zobrazíte klávesom `F11`.
+- **Potiahnutím myšou** prenesiete súbory medzi panelmi, do priečinka alebo medzi FileHelmom a plochou Windowsu. Pri pustení vo FileHelme sa v rámci disku položky presúvajú a medzi diskami kopírujú. Klávesom `Ctrl` vynútite kopírovanie a klávesom `Shift` presun.
+- **Priebeh prenosu** sa zobrazuje v spodnej lište. Pri kopírovaní uvidíte aj rýchlosť a odhad zostávajúceho času. Prenos možno pozastaviť, obnoviť alebo zrušiť. Zrušenie ponechá už dokončené súbory na mieste. Presun na rovnakom disku môže prebehnúť okamžite.
+- **Medzerník** otvorí náhľad obrázka, textu, PDF, hudby alebo videa. Podpora médií závisí od kodekov Windowsu. Pri texte sa zobrazí najviac 131 072 znakov.
+- **Hromadné premenovanie** otvoríte klávesom `F2` pri výbere viacerých položiek. Vzor `Výlet-{date}-{n}-{name}` použije dátum zmeny, poradové číslo a pôvodný názov bez prípony. Prípona sa doplní automaticky. Pred potvrdením skontrolujte náhľad.
+- **Dvojklikom na archív ZIP, RAR alebo 7z** otvoríte jeho obsah v samostatnom okne. Klávesom Enter otvoríte priečinok, Backspace vás vráti vyššie. Medzerník vytvorí dočasnú kópiu na náhľad súboru do 128 MiB. Tlačidlom **Rozbaliť** rozbalíte iba vybrané položky do nového priečinka so zachovaním ciest. Pri solid archívoch môže byť potrebné prečítať aj predchádzajúce položky.
+- **Nastavenia → Skontrolovať aktualizácie** overia najnovšie stabilné vydanie na GitHube. Automatickú kontrolu pri spustení môžete vypnúť. Až po potvrdení FileHelm stiahne ZIP, overí SHA-256 podľa údajov GitHubu, vymení súbor EXE a reštartuje sa. Vyžaduje to právo zápisu do priečinka aplikácie. Pôvodný program zostane vedľa nového ako súbor `.bak`.
 - Kliknutím na ikonku disku nad adresným riadkom otvoríte koreň disku v danom paneli. Každý panel zvýrazňuje svoj aktuálny disk. Do predchádzajúceho priečinka sa vrátite skratkou `Alt+←`.
 - Pravým kliknutím na súbor alebo priečinok vyberte **Pridať medzi obľúbené**. Funguje aj výber viacerých položiek. Kliknutím na obľúbenú položku vľavo ju otvoríte. Krížik odstráni len odkaz. Po premenovaní alebo presunutí vo FileHelme sa odkaz aktualizuje.
 - Šírku stĺpca nastavíte ťahaním za jeho pravý okraj v hlavičke. Dvojklik na predel obnoví automatickú šírku daného stĺpca. Každý panel má vlastné nastavenie.
@@ -54,6 +62,10 @@ Pri prvom spustení FileHelm prevezme poslednú reláciu aplikácie Priečinok, 
 | Skratka | Akcia |
 | --- | --- |
 | `F2` | Premenovať |
+| `Ctrl+T` / `Ctrl+W` | Nová karta / zavrieť kartu |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | Predchádzajúca / ďalšia karta |
+| `F11` | Prepnúť jeden alebo dva panely |
+| Medzerník | Otvoriť alebo zavrieť náhľad |
 | `F5` | Kopírovať do druhého panela |
 | `F6` | Presunúť do druhého panela |
 | `F7` | Vytvoriť priečinok |
@@ -68,7 +80,7 @@ Pri prvom spustení FileHelm prevezme poslednú reláciu aplikácie Priečinok, 
 
 ## Zostavenie zo zdrojového kódu
 
-V priečinku projektu spustite v PowerShelli nasledujúci príkaz.
+Na zostavenie je potrebný .NET Framework 4.8 a Windows 10 alebo 11 SDK pre rozhranie PDF. V priečinku projektu spustite v PowerShelli nasledujúci príkaz.
 
 ```powershell
 .\Zostav.ps1

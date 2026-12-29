@@ -1,5 +1,6 @@
 # Local builds and releases
 *.exe
+*.exe.*.bak
 *.pdb
 *.tmp
 /dist/

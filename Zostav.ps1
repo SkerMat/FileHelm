@@ -19,10 +19,21 @@ $references = @(
     'System.Xaml.dll'
     'System.IO.Compression.dll'
     'System.IO.Compression.FileSystem.dll'
+    'System.Runtime.dll'
+    'System.Threading.Tasks.dll'
+    'System.IO.dll'
+    'System.Web.Extensions.dll'
+    'System.Runtime.WindowsRuntime.dll'
+    'System.Runtime.InteropServices.WindowsRuntime.dll'
 )
 $arguments = @('/nologo', '/codepage:65001', '/target:winexe', '/platform:anycpu', '/optimize+', '/unsafe', '/win32manifest:FileHelm.manifest', '/win32icon:FileHelm.ico',
     "/out:$OutputName", '/resource:MainWindow.xaml,FileHelm.MainWindow.xaml', '/resource:Languages.tsv,FileHelm.Languages.tsv')
 $arguments += @('I18n.cs', 'Preferences.cs', 'FolderHandler.cs', 'TransferClipboard.cs')
+$arguments += @('Workspace.cs','Transfers.cs','BatchRename.cs','Preview.cs','ArchiveView.cs','Updates.cs')
+$metadata = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\UnionMetadata\*\Windows.winmd" |
+    Where-Object { $_.Directory.Name -match '^10\.' } | Sort-Object FullName -Descending | Select-Object -First 1
+if (!$metadata) { throw 'Pre náhľad PDF je na zostavenie potrebný Windows 10 alebo 11 SDK.' }
+$arguments += "/reference:$($metadata.FullName)"
 $arguments += $references | ForEach-Object { "/reference:$(Join-Path $framework $_)" }
 $libraries = @('SharpCompress', 'Microsoft.Bcl.AsyncInterfaces', 'System.Threading.Tasks.Extensions',
     'System.Text.Encoding.CodePages', 'System.Memory', 'System.Buffers', 'System.Numerics.Vectors',

@@ -399,6 +399,12 @@ namespace FileHelm
 
         internal static string Transfer(string source, string folder, bool move, Action<TransferConflict> resolve)
         {
+            return TransferTracked(source,folder,move,resolve,null);
+        }
+
+        internal static string TransferTracked(string source, string folder, bool move, Action<TransferConflict> resolve, TransferProgress progress)
+        {
+            if (progress != null) progress.Check();
             source = Normalize(source);
             folder = Normalize(folder);
             bool directory = File.GetAttributes(source).HasFlag(FileAttributes.Directory);
@@ -417,7 +423,7 @@ namespace FileHelm
                     for (var parent = new DirectoryInfo(source).Parent; parent != null; parent = parent.Parent)
                         EnsureRegular(parent.FullName);
             }
-            TransferCore(source, destination, directory, move, overwrite);
+            TransferCore(source, destination, directory, move, overwrite, progress);
             return destination;
         }
 
@@ -436,8 +442,9 @@ namespace FileHelm
             }
         }
 
-        static void TransferCore(string source, string destination, bool directory, bool move, bool overwrite)
+        static void TransferCore(string source, string destination, bool directory, bool move, bool overwrite, TransferProgress progress)
         {
+            if (progress != null) progress.Check();
             if (overwrite)
             {
                 EnsureRegular(source);
@@ -451,7 +458,7 @@ namespace FileHelm
                     {
                         EnsureRegular(item.FullName);
                         string target = ChildPath(destination, item.Name);
-                        TransferCore(item.FullName, target, item is DirectoryInfo, move, File.Exists(target) || Directory.Exists(target));
+                        TransferCore(item.FullName, target, item is DirectoryInfo, move, File.Exists(target) || Directory.Exists(target), progress);
                     }
                     if (move) Directory.Delete(source, false);
                     return;
@@ -459,14 +466,13 @@ namespace FileHelm
             }
             else RequireAvailable(destination);
 
-            if (move)
+            if (move && PathComparer.Equals(Path.GetPathRoot(source), Path.GetPathRoot(destination)))
             {
                 try { Publish(source, destination, directory, overwrite); return; }
                 catch (IOException error)
                 {
                     const int NotSameDevice = 17;
-                    if ((error.HResult & 0xFFFF) != NotSameDevice &&
-                        PathComparer.Equals(Path.GetPathRoot(source), Path.GetPathRoot(destination))) throw;
+                    if ((error.HResult & 0xFFFF) != NotSameDevice) throw;
                     if (!overwrite) RequireAvailable(destination);
                 }
             }
@@ -474,7 +480,8 @@ namespace FileHelm
             string temporary = TemporaryPath(Path.GetDirectoryName(destination));
             try
             {
-                Copy(source, temporary, directory);
+                Copy(source, temporary, directory, progress);
+                if (progress != null) progress.Check();
                 Publish(temporary, destination, directory, overwrite);
             }
             finally { Cleanup(temporary); }
@@ -488,17 +495,19 @@ namespace FileHelm
             }
         }
 
-        static void Copy(string source, string destination, bool directory)
+        static void Copy(string source, string destination, bool directory, TransferProgress progress)
         {
+            if (progress != null) progress.Check();
             EnsureRegular(source);
             if (!directory)
             {
-                File.Copy(source, destination);
+                if (progress == null) File.Copy(source, destination);
+                else progress.CopyFile(source, destination);
                 return;
             }
             Directory.CreateDirectory(destination);
             foreach (var item in new DirectoryInfo(source).EnumerateFileSystemInfos())
-                Copy(item.FullName, Path.Combine(destination, item.Name), item is DirectoryInfo);
+                Copy(item.FullName, Path.Combine(destination, item.Name), item is DirectoryInfo, progress);
             Directory.SetLastWriteTime(destination, Directory.GetLastWriteTime(source));
         }
 
@@ -627,19 +636,25 @@ namespace FileHelm
             return directory ? null : path;
         }
 
-        static void ExtractZip(string archivePath, string temporary)
+        static void ExtractZip(string archivePath, string temporary, Func<string,bool> include)
         {
             var buffer = new byte[81920];
             using (var archive = ZipFile.OpenRead(archivePath))
                 foreach (var entry in archive.Entries)
                 {
                     string name = entry.FullName.Replace('\\', '/');
+                    if(include!=null && !include(name)) continue;
                     string path = PrepareEntry(temporary, name, name.EndsWith("/", StringComparison.Ordinal), entry.Length);
                     if (path != null) ExtractFile(entry, path, buffer);
                 }
         }
 
         internal static string Extract(string archivePath, string folder)
+        {
+            return ExtractSelected(archivePath,folder,null);
+        }
+
+        internal static string ExtractSelected(string archivePath, string folder, Func<string,bool> include)
         {
             string extension = Path.GetExtension(archivePath).ToLowerInvariant();
             if (!CanExtract(extension)) throw new NotSupportedException(I18n.T("Podporované archívy sú ZIP, RAR a 7z."));
@@ -649,8 +664,10 @@ namespace FileHelm
             Directory.CreateDirectory(temporary);
             try
             {
-                if (extension == ".zip") ExtractZip(archivePath, temporary);
-                else ArchiveReader.Extract(archivePath, temporary, extension);
+                if (extension == ".zip") ExtractZip(archivePath, temporary, include);
+                else ArchiveReader.Extract(archivePath, temporary, extension, include);
+                if(include!=null && !Directory.EnumerateFileSystemEntries(temporary).Any())
+                    throw new IOException(I18n.T("Položka už nie je dostupná."));
                 Directory.Move(temporary, destination);
             }
             finally { Cleanup(temporary); }

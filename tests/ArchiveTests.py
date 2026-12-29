@@ -100,6 +100,14 @@ with tempfile.TemporaryDirectory(dir=project, prefix="ArchiveTests-") as tmp:
                   (source / "binary.dat").stat().st_mtime) < 2.1, ext + " timestamp")
         solid = make("Solid-" + ext + "." + ext, files, "-s" if ext == "rar" else "-ms=on")
         extract(solid, expected)
+        for sample in [solid, normal]:
+            selected = sub.name + "/vnorený/text.txt"
+            out = base / ("selection-" + sample.name)
+            out.mkdir()
+            result = subprocess.run([driver, args.app.resolve(), "browse", out, sample, selected], timeout=30)
+            check(result.returncode == 0 and list(out.rglob("*.txt")) == [out / sample.stem / selected]
+                  and (out / sample.stem / selected).read_bytes() == (source / selected).read_bytes()
+                  and not list(out.rglob("binary.dat")), "selective extraction " + sample.name)
         stored = make("Stored-" + ext + "." + ext, ["binary.dat"], "-m0" if ext == "rar" else "-mx=0")
         extract(stored, {Path("binary.dat"): binary})
         data = bytearray(stored.read_bytes())

@@ -280,3 +280,35 @@ Uložiť kópiu	Save a copy	Kopie speichern	Enregistrer une copie	Guardar una co
 Preskočené:	Skipped:	Übersprungen:	Éléments ignorés :	Omitidos:	Пропущено:	Пропущено:
 Túto položku nemožno prepísať.	This item cannot be overwritten.	Dieses Element kann nicht überschrieben werden.	Impossible de remplacer cet élément.	No se puede sobrescribir este elemento.	Цей елемент неможливо перезаписати.	Этот элемент нельзя перезаписать.
 Prepísaním sa priečinky zlúčia. Nahradia sa iba súbory s rovnakým názvom.	Overwriting merges the folders. Only files with matching names will be replaced.	Beim Überschreiben werden die Ordner zusammengeführt. Nur gleichnamige Dateien werden ersetzt.	Les dossiers seront fusionnés. Seuls les fichiers de même nom seront remplacés.	Al sobrescribir se combinarán las carpetas. Solo se reemplazarán los archivos con el mismo nombre.	Папки буде об’єднано. Буде замінено лише файли з однаковими назвами.	Папки будут объединены. Будут заменены только файлы с одинаковыми именами.
+Nová karta (Ctrl+T)	New tab (Ctrl+T)	Neuer Tab (Ctrl+T)	Nouvel onglet (Ctrl+T)	Nueva pestaña (Ctrl+T)	Нова вкладка (Ctrl+T)	Новая вкладка (Ctrl+T)
+Zavrieť kartu (Ctrl+W)	Close tab (Ctrl+W)	Tab schließen (Ctrl+W)	Fermer l’onglet (Ctrl+W)	Cerrar pestaña (Ctrl+W)	Закрити вкладку (Ctrl+W)	Закрыть вкладку (Ctrl+W)
+Otvoriť na novej karte	Open in new tab	In neuem Tab öffnen	Ouvrir dans un nouvel onglet	Abrir en una pestaña nueva	Відкрити в новій вкладці	Открыть в новой вкладке
+Jeden panel (F11)	Single pane (F11)	Ein Bereich (F11)	Volet unique (F11)	Un solo panel (F11)	Одна панель (F11)	Одна панель (F11)
+Náhľad	Preview	Vorschau	Aperçu	Vista previa	Попередній перегляд	Просмотр
+Medzerník	Space	Leertaste	Espace	Espacio	Пробіл	Пробел
+Náhľad nie je dostupný.	Preview unavailable.	Keine Vorschau verfügbar.	Aperçu indisponible.	Vista previa no disponible.	Перегляд недоступний.	Просмотр недоступен.
+Prehrať	Play	Abspielen	Lire	Reproducir	Відтворити	Воспроизвести
+Pozastaviť	Pause	Pause	Pause	Pausar	Призупинити	Приостановить
+Pozastavené	Paused	Pausiert	En pause	En pausa	Призупинено	Приостановлено
+Pokračovať	Resume	Fortsetzen	Reprendre	Reanudar	Продовжити	Продолжить
+Pripravujem prenos…	Preparing transfer…	Übertragung wird vorbereitet…	Préparation du transfert…	Preparando transferencia…	Підготовка до передачі…	Подготовка к передаче…
+Prenos bol zrušený.	Transfer cancelled.	Übertragung abgebrochen.	Transfert annulé.	Transferencia cancelada.	Передачу скасовано.	Передача отменена.
+Hromadné premenovanie	Batch rename	Mehrfachumbenennung	Renommage par lot	Cambiar nombres en lote	Групове перейменування	Групповое переименование
+Vzor názvu	Name pattern	Namensmuster	Modèle de nom	Patrón de nombre	Шаблон назви	Шаблон имени
+{name} názov · {n} číslo · {date} dátum zmeny · prípona zostáva	{name} name · {n} number · {date} modified date · extensions are kept	{name} Name · {n} Nummer · {date} Änderungsdatum · Endung bleibt erhalten	{name} nom · {n} numéro · {date} date de modification · extension conservée	{name} nombre · {n} número · {date} fecha de modificación · se conserva la extensión	{name} назва · {n} номер · {date} дата зміни · розширення зберігається	{name} имя · {n} номер · {date} дата изменения · расширение сохраняется
+Nájsť	Find	Suchen	Rechercher	Buscar	Знайти	Найти
+Nahradiť	Replace with	Ersetzen durch	Remplacer par	Reemplazar por	Замінити на	Заменить на
+Začať od	Start at	Startwert	Commencer à	Comenzar en	Почати з	Начать с
+Pôvodný názov	Original name	Bisheriger Name	Nom actuel	Nombre original	Початкова назва	Исходное имя
+Zadajte nezáporné číslo.	Enter a nonnegative number.	Geben Sie eine nichtnegative Zahl ein.	Saisissez un nombre positif ou nul.	Introduce un número no negativo.	Введіть невід’ємне число.	Введите неотрицательное число.
+Vyberte priečinok alebo jeho obsah samostatne.	Select the folder and its contents separately.	Wählen Sie Ordner und Inhalt getrennt aus.	Sélectionnez séparément le dossier et son contenu.	Selecciona por separado la carpeta y su contenido.	Вибирайте папку та її вміст окремо.	Выбирайте папку и её содержимое по отдельности.
+Skontrolujte položky:	Check these items:	Diese Elemente prüfen:	Vérifiez ces éléments :	Comprueba estos elementos:	Перевірте ці елементи:	Проверьте эти элементы:
+Kontrolovať aktualizácie pri spustení	Check for updates at startup	Beim Start nach Updates suchen	Rechercher les mises à jour au démarrage	Buscar actualizaciones al iniciar	Перевіряти оновлення під час запуску	Проверять обновления при запуске
+Skontrolovať aktualizácie	Check for updates	Nach Updates suchen	Rechercher des mises à jour	Buscar actualizaciones	Перевірити оновлення	Проверить обновления
+Kontrolný súčet nesúhlasí.	Checksum mismatch.	Prüfsumme stimmt nicht überein.	La somme de contrôle ne correspond pas.	La suma de comprobación no coincide.	Контрольна сума не збігається.	Контрольная сумма не совпадает.
+Používate aktuálnu verziu.	FileHelm is up to date.	FileHelm ist aktuell.	FileHelm est à jour.	FileHelm está actualizado.	FileHelm оновлено.	Установлена актуальная версия FileHelm.
+Dostupná aktualizácia	Update available	Update verfügbar	Mise à jour disponible	Actualización disponible	Доступне оновлення	Доступно обновление
+Stiahnuť z GitHubu, overiť a reštartovať FileHelm? Nastavenia zostanú zachované.	Download from GitHub, verify and restart FileHelm? Your settings will be kept.	Von GitHub herunterladen, prüfen und FileHelm neu starten? Ihre Einstellungen bleiben erhalten.	Télécharger depuis GitHub, vérifier et redémarrer FileHelm ? Vos paramètres seront conservés.	¿Descargar de GitHub, verificar y reiniciar FileHelm? Se conservarán tus ajustes.	Завантажити з GitHub, перевірити й перезапустити FileHelm? Налаштування збережуться.	Загрузить с GitHub, проверить и перезапустить FileHelm? Настройки сохранятся.
+Aktualizovať	Update	Aktualisieren	Mettre à jour	Actualizar	Оновити	Обновить
+Sťahujem aktualizáciu…	Downloading update…	Update wird heruntergeladen…	Téléchargement de la mise à jour…	Descargando actualización…	Завантаження оновлення…	Загрузка обновления…
+Aktualizácie sa nepodarilo skontrolovať.	Unable to check for updates.	Updatesuche fehlgeschlagen.	Échec de la recherche de mises à jour.	No se pudo buscar actualizaciones.	Не вдалося перевірити оновлення.	Не удалось проверить обновления.

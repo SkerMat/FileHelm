@@ -22,6 +22,9 @@ namespace FileHelm
             return new SessionSettings
             {
                 Left = left.SaveState(), Right = right.SaveState(), Expanded = expanded.ToArray(),
+                LeftTabs = left.SaveTabs(), RightTabs = right.SaveTabs(),
+                LeftTab = left.TabIndex, RightTab = right.TabIndex, SinglePane = singlePane,
+                CheckUpdates = Find<CheckBox>("AutoUpdates").IsChecked == true,
                 Programs = programs.Select(p => new PreferredProgram { Extension = p.Key, Key = p.Value }).ToArray(),
                 RightActive = active == right, Light = theme == Theme.Light, Glass = theme == Theme.Glass,
                 Accent = accent.Id, Language = I18n.Code, Favorites = favorites.ToArray(),
