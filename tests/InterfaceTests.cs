@@ -35,6 +35,49 @@ class InterfaceTests {
     Application.Current.MainWindow=w;w.Show();w.Activate();Pause(500);
  }
  static ListView Files(string name){var p=Field(name);return (ListView)p.GetType().GetField("Files",Flags).GetValue(p);}
+ static void DriveShortcuts(){
+   var roots=Environment.GetLogicalDrives();
+   string current=Path.GetPathRoot(dir);
+   var previous=Field("active");
+   Func<string,Button[]> buttons=name=>{
+      var pane=Field(name);
+      var bar=(WrapPanel)pane.GetType().GetField("driveButtons",Flags).GetValue(pane);
+      return bar.Children.Cast<Button>().ToArray();
+   };
+   foreach(string side in new[]{"left","right"}){
+      var row=buttons(side);
+      Verify(row.Select(b=>(string)b.Tag).SequenceEqual(roots),"drive letters "+side);
+      Verify(row.All(b=>b.IsVisible && b.ActualHeight<=28 && b.ActualWidth>0),"compact drive buttons");
+      Verify((string)row.Single(b=>Selector.GetIsSelected(b)).Tag==current,"drive after restore");
+   }
+   var treeWidth=(ColumnDefinition)Field("treeWidth");
+   var originalWidth=treeWidth.Width;
+   treeWidth.Width=new GridLength(treeWidth.MaxWidth);
+   Pause(100);
+   foreach(var button in buttons("left")){
+      var bar=(WrapPanel)button.Parent;
+      var corner=button.TranslatePoint(new Point(button.ActualWidth,button.ActualHeight),bar);
+      Verify(corner.X<=bar.ActualWidth+1 && corner.Y<=bar.ActualHeight+1,"drive visible at minimum pane width");
+   }
+   treeWidth.Width=originalWidth;
+   Pause(100);
+   var drive=DriveInfo.GetDrives().FirstOrDefault(d=>d.Name!=current && d.DriveType==DriveType.Fixed && d.IsReady);
+   var right=Field("right");
+   var folder=right.GetType().GetProperty("Folder",Flags);
+   string old=(string)folder.GetValue(right,null);
+   var target=drive==null?current:drive.Name;
+   var shortcut=buttons("right").Single(b=>(string)b.Tag==target);
+   typeof(Button).GetMethod("OnClick",Flags).Invoke(shortcut,null);
+   for(int i=0;i<100 && (string)folder.GetValue(right,null)!=target;i++) Pause(40);
+   Verify((string)folder.GetValue(right,null)==target && Field("active")==right,"drive click opens correct pane");
+   Verify(Selector.GetIsSelected(shortcut) && (string)buttons("left").Single(b=>Selector.GetIsSelected(b)).Tag==current,"independent drive highlight");
+   right.GetType().GetMethod("Back",Flags).Invoke(right,null);
+   for(int i=0;i<100 && (string)folder.GetValue(right,null)!=old;i++) Pause(40);
+   Verify((string)folder.GetValue(right,null)==old && (string)buttons("right").Single(b=>Selector.GetIsSelected(b)).Tag==current,"history restores drive selection");
+   Files(previous==Field("left")?"left":"right").Focus();
+   Call("Activate",previous);
+   Console.WriteLine("PASS drive buttons, navigation and history "+current+" -> "+target);
+ }
  static System.Collections.Generic.IEnumerable<T> Children<T>(DependencyObject obj) where T:DependencyObject{
    for(int i=0;i<VisualTreeHelper.GetChildrenCount(obj);i++){
      var child=VisualTreeHelper.GetChild(obj,i); if(child is T) yield return (T)child;
@@ -241,6 +284,7 @@ var list=Files("left"); Console.WriteLine("Language "+w.Language);Verify(w.Langu
      }
      w.Close();Pause(200);Start();Verify(Math.Abs(((GridView)Files("left").View).Columns[0].Width-width)<.01,"persist");
      Verify(w.Language.IetfLanguageTag.ToLowerInvariant()=="sk-sk","persist language");
+     DriveShortcuts();
      Click("settingsButton");Click("settingsButton");
      Files("left").SelectedIndex=0;Files("left").SelectedItems.Add(Files("left").Items[4]);Call("ToggleFavorites");Verify(Find<StackPanel>("Favorites").Children.Count==1,"remove");
 var l=Files("left");l.UnselectAll(); Verify(l.Items.Count>0,"loaded files");

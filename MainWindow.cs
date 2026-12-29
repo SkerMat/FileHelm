@@ -24,9 +24,9 @@ using System.Windows.Threading;
 
 [assembly: AssemblyTitle("FileHelm")]
 [assembly: AssemblyProduct("FileHelm")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyInformationalVersion("1.1.0")]
 [assembly: AssemblyDescription("Dvojpanelový správca súborov")]
 
 namespace FileHelm
@@ -169,7 +169,7 @@ namespace FileHelm
                 backdrop = new GlassBackdrop(window);
                 ConfigureTitleBar();
                 UpdateBackdrop();
-                HwndSource.FromHwnd(new WindowInteropHelper(window).Handle).AddHook(ThemeMessage);
+                HwndSource.FromHwnd(new WindowInteropHelper(window).Handle).AddHook(WindowMessage);
             };
             window.PreviewKeyDown += Shortcuts;
             window.Closing += delegate(object sender, System.ComponentModel.CancelEventArgs e)
@@ -504,9 +504,12 @@ namespace FileHelm
             { "FolderTint", "#FFDC92" }, { "FileTint", "#DCEDFF" }, { "ScrollThumb", "#82CDE4F0" }
         };
 
-        IntPtr ThemeMessage(IntPtr hwnd, int message, IntPtr wparam, IntPtr lparam, ref bool handled)
+        IntPtr WindowMessage(IntPtr hwnd, int message, IntPtr wparam, IntPtr lparam, ref bool handled)
         {
             const int SettingsChanged = 0x001A, CompositionChanged = 0x031E;
+            const int DeviceChange = 0x0219, DeviceArrival = 0x8000, DeviceRemoval = 0x8004;
+            if (message == DeviceChange && (wparam.ToInt64() == DeviceArrival || wparam.ToInt64() == DeviceRemoval))
+                window.Dispatcher.BeginInvoke(new Action(delegate { if (!closing) PopulateTree(true); }));
             if (theme == Theme.Glass && (message == SettingsChanged || message == CompositionChanged))
                 window.Dispatcher.BeginInvoke(new Action(delegate { if (!closing) UpdateBackdrop(); }));
             return IntPtr.Zero;
@@ -687,15 +690,27 @@ namespace FileHelm
             Find<StackPanel>("QuickLinks").Children.Add(button);
         }
 
-        void PopulateTree()
+        string[] driveRoots = new string[0];
+
+        void PopulateTree(bool onlyIfDrivesChanged = false)
         {
-            rebuildingTree = true;
-            treeGeneration++;
             try
             {
+                // Read drive letters only, without waiting for removable or network volumes.
+                var roots = Environment.GetLogicalDrives();
+                bool changed = !driveRoots.SequenceEqual(roots, StringComparer.OrdinalIgnoreCase);
+                if (!changed && onlyIfDrivesChanged) return;
+                if (changed)
+                {
+                    left.SetDrives(roots);
+                    right.SetDrives(roots);
+                    driveRoots = roots;
+                }
+                rebuildingTree = true;
+                treeGeneration++;
                 tree.Items.Clear();
-                foreach (var drive in DriveInfo.GetDrives())
-                    tree.Items.Add(TreeNode(drive.Name, drive.Name.TrimEnd('\\'), true));
+                foreach (var drive in roots)
+                    tree.Items.Add(TreeNode(drive, drive.TrimEnd('\\'), true));
             }
             catch (IOException error) { Status(error.Message); }
             finally { rebuildingTree = false; }
@@ -859,6 +874,7 @@ namespace FileHelm
 
         void RefreshSizes()
         {
+            PopulateTree(true);
             folderSizes.Clear();
             left.Refresh();
             right.Refresh();
@@ -1376,6 +1392,7 @@ namespace FileHelm
             readonly Explorer app;
             readonly FrameworkElement root;
             readonly Border card, activeTag, emptyCard;
+            readonly WrapPanel driveButtons;
             readonly TextBlock emptyText, placeholder, itemsInfo, selectionInfo, usageInfo;
             readonly StackPanel usage;
             readonly Grid diskBar;
@@ -1430,6 +1447,9 @@ namespace FileHelm
                 Files = Find<ListView>("Files");
                 AutomationProperties.SetName(Files, title + I18n.T(" – súbory"));
                 Find<TextBlock>("PanelTitle").Text = title;
+                driveButtons = Find<WrapPanel>("DriveButtons");
+                AutomationProperties.SetName(driveButtons, title);
+                Find<DockPanel>("DriveHeader").SizeChanged += delegate { LayoutDriveHeader(); };
                 back = Wire("Back", "BackIcon", Back);
                 forward = Wire("Forward", "ForwardIcon", Forward);
                 up = Wire("Up", "UpIcon", Up);
@@ -1503,6 +1523,49 @@ namespace FileHelm
             }
 
             T Find<T>(string name) where T : FrameworkElement { return (T)root.FindName(name); }
+
+            internal void SetDrives(string[] roots)
+            {
+                driveButtons.Children.Clear();
+                foreach (string drive in roots)
+                {
+                    var button = new Button
+                    {
+                        Style = app.Style("DriveShortcut"), Tag = drive, ToolTip = drive,
+                        Content = drive.Substring(0, 1).ToLowerInvariant()
+                    };
+                    AutomationProperties.SetName(button, drive);
+                    button.Click += delegate
+                    {
+                        app.Activate(this);
+                        Go(drive);
+                        Files.Focus();
+                    };
+                    driveButtons.Children.Add(button);
+                }
+                LayoutDriveHeader();
+                HighlightDrive();
+            }
+
+            void LayoutDriveHeader()
+            {
+                var header = Find<DockPanel>("DriveHeader");
+                if (header.ActualWidth <= 0) return;
+                var title = Find<TextBlock>("PanelTitle");
+                var available = new Size(double.PositiveInfinity, double.PositiveInfinity);
+                title.Visibility = Visibility.Visible;
+                title.Measure(available);
+                driveButtons.Measure(available);
+                if (title.DesiredSize.Width + driveButtons.DesiredSize.Width > header.ActualWidth)
+                    title.Visibility = Visibility.Collapsed;
+            }
+
+            void HighlightDrive()
+            {
+                string current = Folder == null ? null : System.IO.Path.GetPathRoot(Folder);
+                foreach (Button button in driveButtons.Children)
+                    Selector.SetIsSelected(button, string.Equals((string)button.Tag, current, StringComparison.OrdinalIgnoreCase));
+            }
 
             internal void LayoutColumns()
             {
@@ -2125,6 +2188,7 @@ namespace FileHelm
                     if (navigating)
                     {
                         Folder = folder;
+                        HighlightDrive();
                         addressBar.ToolTip = Folder;
                         BuildBreadcrumbs();
                         DisplayLocation();

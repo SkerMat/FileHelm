@@ -14,6 +14,7 @@ The executable is unsigned. Each release includes a SHA-256 checksum for the ZIP
 
 ## Working with files
 
+- **Switch drives** by clicking a drive icon above the address bar. Each pane highlights its own current drive. Press **Alt+Left** to return to the previous folder.
 - **Navigate** with clickable paths and subfolder menus. Pin files or folders to Favorites and reopen both panes where you left off.
 - **Find and compare** files by name, type, size or modification date. Folder sizes are calculated in the background. Drive roots show space used and total capacity.
 - **Handle conflicts** by overwriting, skipping, renaming or saving a copy. Apply the choice to the remaining conflicts in the current operation. Overwriting a folder merges its contents and keeps files unique to the destination.

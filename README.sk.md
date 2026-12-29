@@ -12,6 +12,7 @@ Pri prvom spustení FileHelm prevezme poslednú reláciu aplikácie Priečinok, 
 
 ## Používanie
 
+- Kliknutím na ikonku disku nad adresným riadkom otvoríte koreň disku v danom paneli. Každý panel zvýrazňuje svoj aktuálny disk. Do predchádzajúceho priečinka sa vrátite skratkou `Alt+←`.
 - Pravým kliknutím na súbor alebo priečinok vyberte **Pridať medzi obľúbené**. Funguje aj výber viacerých položiek. Kliknutím na obľúbenú položku vľavo ju otvoríte. Krížik odstráni len odkaz. Po premenovaní alebo presunutí vo FileHelme sa odkaz aktualizuje.
 - Šírku stĺpca nastavíte ťahaním za jeho pravý okraj v hlavičke. Dvojklik na predel obnoví automatickú šírku daného stĺpca. Každý panel má vlastné nastavenie.
 - Strom priečinkov a rýchle odkazy vľavo otvárajú priečinky v aktívnom paneli. Panel aktivujete kliknutím alebo klávesmi `Ctrl+Tab`.
