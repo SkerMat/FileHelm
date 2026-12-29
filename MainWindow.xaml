@@ -4,6 +4,8 @@
         WindowStartupLocation="CenterScreen" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Text}"
         FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
   <Window.Resources>
+    <Geometry x:Key="HistoryIcon">M3,12 A9,9 0 1 1 6,19 M1,8 L3,12 7,9 M12,6 V12 L16,15</Geometry>
+    <Geometry x:Key="SpaceIcon">M10,3 A9,9 0 1 0 21,14 H10 Z M14,2 V10 H22 A9,9 0 0 0 14,2 Z</Geometry>
     <Geometry x:Key="StarIcon">M12,2 L15,8.5 22,9.3 17,14.4 18.3,21.5 12,18 5.7,21.5 7,14.4 2,9.3 9,8.5 Z</Geometry>
     <Geometry x:Key="EraseIcon">M2,6 H22 M9,6 V3 H15 V6 M5,6 L6,21 H18 L19,6 M9,11 L15,17 M15,11 L9,17</Geometry>
     <Geometry x:Key="GearIcon">M9,2 H15 L15.6,5 18,6.4 21,5.7 23,10 20.5,12 20.5,14 22.5,16 20,20 17,19 15.5,20 15,23 H9 L8.5,20 7,19 4,20 1.5,16 3.5,14 3.5,12 1,10 3,5.7 6,6.4 8.4,5 Z M16,12.5 A4,4 0 1 1 8,12.5 A4,4 0 1 1 16,12.5</Geometry>
@@ -340,6 +342,55 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <Geometry x:Key="LayoutIcon">M2,3 H22 V21 H2 Z M2,8 H22 M8,8 V21 M15,8 V21</Geometry>
+    <Geometry x:Key="TabsIcon">M2,20 V5 H10 L12,8 H22 V20 Z M3,11 H21</Geometry>
+    <Geometry x:Key="SummaryIcon">M2,4 H22 V20 H2 Z M2,14 H22 M5,17 H11</Geometry>
+    <Geometry x:Key="PanelIcon">M2,3 H22 V21 H2 Z M15,3 V21 M5,8 H12 M5,12 H12 M5,16 H10</Geometry>
+    <Geometry x:Key="SingleIcon">M2,3 H22 V21 H2 Z M6,8 H18 M6,12 H18 M6,16 H14</Geometry>
+    <Geometry x:Key="KeysIcon">M2,5 H22 V19 H2 Z M5,9 H7 M11,9 H13 M17,9 H19 M6,14 H18</Geometry>
+    <Geometry x:Key="AddressIcon">M2,6 H22 V18 H2 Z M6,10 L8,12 6,14 M11,12 H18</Geometry>
+    <Geometry x:Key="SmallIcons">M1,1 H5 V5 H1 Z M10,1 H14 V5 H10 Z M19,1 H23 V5 H19 Z M1,10 H5 V14 H1 Z M10,10 H14 V14 H10 Z M19,10 H23 V14 H19 Z M1,19 H5 V23 H1 Z M10,19 H14 V23 H10 Z M19,19 H23 V23 H19 Z</Geometry>
+    <Geometry x:Key="MediumIcons">M2,2 H10 V10 H2 Z M14,2 H22 V10 H14 Z M2,14 H10 V22 H2 Z M14,14 H22 V22 H14 Z</Geometry>
+    <Geometry x:Key="TilesIcon">M2,3 H9 V10 H2 Z M13,5 H22 M13,8 H18 M2,14 H9 V21 H2 Z M13,16 H22 M13,19 H18</Geometry>
+    <Style x:Key="LayoutSwitch" TargetType="ToggleButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="Margin" Value="2"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="Frame" Background="{DynamicResource Inset}" CornerRadius="8" Padding="10,6"
+                    BorderBrush="Transparent" BorderThickness="1">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="23"/><ColumnDefinition/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
+                <Path x:Name="SwitchIcon" Data="{TemplateBinding Tag}" Width="15" Height="15" HorizontalAlignment="Left" Stretch="Uniform"
+                      Stroke="{TemplateBinding Foreground}" StrokeThickness="1.45" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round"/>
+                <TextBlock Text="{TemplateBinding Content}" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <Border Grid.Column="2" x:Name="Track" Background="{DynamicResource ScrollThumb}" CornerRadius="9" Width="30" Height="17" HorizontalAlignment="Right">
+                  <Ellipse x:Name="Knob" Fill="{DynamicResource MenuSurface}" Width="11" Height="11" HorizontalAlignment="Left" Margin="3,0"/>
+                </Border>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                <Setter TargetName="SwitchIcon" Property="Stroke" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="Track" Property="Background" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Selected}"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource ActiveLine}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value=".75"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <Style x:Key="OptionSegment" TargetType="RadioButton">
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
@@ -565,6 +616,41 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <Style x:Key="CardStyle" TargetType="ListViewItem">
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListViewItem">
+            <Border x:Name="Box" Background="Transparent" Margin="3" CornerRadius="7" BorderThickness="1" Padding="5">
+              <DockPanel ToolTip="{Binding FullPath}" LastChildFill="True">
+                <Grid x:Name="Thumb" Width="{DynamicResource ThumbSize}" Height="{DynamicResource ThumbSize}" DockPanel.Dock="Top">
+                  <Path x:Name="Fallback" Data="{StaticResource FileIcon}" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource FileTint}" Visibility="Collapsed" Margin="3"/>
+                  <Image x:Name="Stock" Visibility="Collapsed" Source="{Binding Icon.Image}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                  <Image x:Name="Picture" Source="{Binding Thumbnail}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center" Margin="4,3">
+                  <TextBlock x:Name="Title" Text="{Binding Name}" FontSize="{DynamicResource FileNameSize}" TextTrimming="CharacterEllipsis" TextAlignment="Center"/>
+                  <TextBlock x:Name="Info" Text="{Binding SizeText}" Visibility="Collapsed" Foreground="{DynamicResource Muted}" FontSize="{DynamicResource FileDetailSize}"/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <DataTrigger Binding="{Binding Icon.Image}" Value="{x:Null}"><Setter TargetName="Fallback" Property="Visibility" Value="Visible"/></DataTrigger>
+              <DataTrigger Binding="{Binding Thumbnail}" Value="{x:Null}"><Setter TargetName="Stock" Property="Visibility" Value="Visible"/></DataTrigger>
+              <DataTrigger Binding="{Binding IsDirectory}" Value="True"><Setter TargetName="Fallback" Property="Data" Value="{StaticResource FolderIcon}"/><Setter TargetName="Fallback" Property="Stroke" Value="{DynamicResource FolderTint}"/></DataTrigger>
+              <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Tile">
+                <Setter TargetName="Thumb" Property="DockPanel.Dock" Value="Left"/>
+                <Setter TargetName="Title" Property="TextAlignment" Value="Left"/>
+                <Setter TargetName="Info" Property="Visibility" Value="Visible"/>
+              </DataTrigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource Selected}"/><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+              <Trigger Property="Tag" Value="DropTarget"><Setter TargetName="Box" Property="Background" Value="{DynamicResource BadgeFill}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <DataTemplate x:Key="NameCell">
       <Grid Margin="7,0,4,0" ToolTip="{Binding FullPath}">
         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -753,15 +839,15 @@
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
           </Grid.RowDefinitions>
-          <StackPanel Margin="11,10,11,11">
-            <DockPanel Margin="0,-3,0,6">
+          <StackPanel x:Name="PaneHeader" Margin="11,10,11,11">
+            <DockPanel x:Name="TabRow" Margin="0,-3,0,6">
               <Button x:Name="AddTab" DockPanel.Dock="Right" Style="{StaticResource Crumb}" Width="28" FontSize="18"
                       Content="+" ToolTip="Nová karta (Ctrl+T)" AutomationProperties.Name="Nová karta (Ctrl+T)"/>
               <ScrollViewer x:Name="TabScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Horizontal" x:Name="Tabs"/>
               </ScrollViewer>
             </DockPanel>
-            <DockPanel Margin="0,-2,2,6">
+            <DockPanel x:Name="DriveRow" Margin="0,-2,2,6">
               <Border x:Name="ActiveTag" DockPanel.Dock="Right" VerticalAlignment="Center" BorderThickness="1" Background="{DynamicResource BadgeFill}" BorderBrush="{DynamicResource BadgeLine}" CornerRadius="5" Padding="7,2" Visibility="Hidden">
                 <TextBlock Text="Aktívny" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="11"/>
               </Border>
@@ -770,7 +856,7 @@
                 <WrapPanel x:Name="DriveButtons" VerticalAlignment="Center"/>
               </DockPanel>
             </DockPanel>
-            <DockPanel LastChildFill="True">
+            <DockPanel x:Name="AddressRow" LastChildFill="True">
               <Button x:Name="Back" Style="{StaticResource Nav}" ToolTip="Späť (Alt + ←)" AutomationProperties.Name="Späť"/>
               <Button x:Name="Forward" Style="{StaticResource Nav}" ToolTip="Dopredu (Alt + →)" AutomationProperties.Name="Dopredu"/>
               <Button x:Name="Up" Style="{StaticResource Nav}" ToolTip="Nadradený priečinok (Alt + ↑)" AutomationProperties.Name="Nadradený priečinok"/>
@@ -788,7 +874,7 @@
                 </Grid>
               </Grid>
             </DockPanel>
-            <Grid Margin="0,8,0,0">
+            <Grid x:Name="SearchRow" Margin="0,8,0,0">
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <TextBox x:Name="Query" Style="{StaticResource Input}" Height="33" Padding="33,0,8,0" AutomationProperties.Name="Hľadať"/>
               <Path Data="{StaticResource SearchIcon}" Stroke="{DynamicResource Accent}" StrokeThickness="1.6" StrokeStartLineCap="Round"
@@ -819,7 +905,7 @@
               </StackPanel>
             </Border>
           </Grid>
-          <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="12,6">
+          <Border x:Name="SummaryRow" Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="12,6">
             <WrapPanel TextElement.FontSize="11">
               <TextBlock x:Name="ItemsInfo" Foreground="{DynamicResource Muted}" Margin="0,2,14,2" TextWrapping="Wrap"/>
               <StackPanel x:Name="Usage" Orientation="Horizontal" Visibility="Collapsed" Margin="0,2,14,2">
@@ -862,39 +948,52 @@
     </StackPanel>
 
     <AdornerDecorator Grid.Row="1" Grid.ColumnSpan="2" Margin="14,13,14,12">
-    <Grid>
+    <Grid x:Name="WorkspaceGrid">
       <Grid.ColumnDefinitions>
         <ColumnDefinition x:Name="TreeWidth" Width="212" MinWidth="155" MaxWidth="420"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*" MinWidth="280"/>
         <ColumnDefinition Width="9"/><ColumnDefinition Width="*" MinWidth="280"/>
+        <ColumnDefinition Width="Auto"/><ColumnDefinition x:Name="PreviewColumn" Width="0"/>
       </Grid.ColumnDefinitions>
-      <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="11" Padding="10,13,10,9">
+      <Border x:Name="Sidebar" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="11" Padding="10,13,10,9">
         <Grid>
-          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Grid.RowDefinitions><RowDefinition x:Name="LinkHeight" Height="Auto" MaxHeight="450"/><RowDefinition x:Name="TreeHeight" Height="*" MinHeight="90"/></Grid.RowDefinitions>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
           <StackPanel>
-            <TextBlock Text="RÝCHLY PRÍSTUP" Style="{StaticResource SectionLabel}"/>
-            <StackPanel x:Name="QuickLinks"/>
-            <Border Height="1" Background="{DynamicResource Line}" Margin="7,9,7,9"/>
-            <TextBlock Text="OBĽÚBENÉ" Style="{StaticResource SectionLabel}"/>
-            <ScrollViewer MaxHeight="110" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="QuickGroup">
+              <TextBlock Text="RÝCHLY PRÍSTUP" Style="{StaticResource SectionLabel}"/>
+              <StackPanel x:Name="QuickLinks"/>
+              <Border Height="1" Background="{DynamicResource Line}" Margin="7,9,7,9"/>
+            </StackPanel>
+            <StackPanel x:Name="ToolsGroup">
+              <TextBlock Text="NÁSTROJE" Style="{StaticResource SectionLabel}"/>
+              <StackPanel x:Name="Tools" Margin="0,0,0,2"/>
+              <Border Height="1" Background="{DynamicResource Line}" Margin="7,9,7,9"/>
+            </StackPanel>
+            <StackPanel x:Name="FavoritesGroup" Margin="0,0,0,5">
+              <TextBlock Text="OBĽÚBENÉ" Style="{StaticResource SectionLabel}"/>
               <StackPanel x:Name="Favorites"/>
-            </ScrollViewer>
-            <Border Height="1" Background="{DynamicResource Line}" Margin="7,12,7,13"/>
-            <TextBlock Text="STROM PRIEČINKOV" Style="{StaticResource SectionLabel}"/>
+            </StackPanel>
           </StackPanel>
-          <TreeView x:Name="Tree" Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text}"
+          </ScrollViewer>
+          <DockPanel x:Name="TreeGroup" Grid.Row="1">
+          <TextBlock DockPanel.Dock="Top" Text="STROM PRIEČINKOV" Style="{StaticResource SectionLabel}" Margin="6,8,2,4"/>
+          <TreeView x:Name="Tree" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text}"
                     ScrollViewer.HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Strom priečinkov"/>
+          </DockPanel>
         </Grid>
       </Border>
-      <GridSplitter Grid.Column="1" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+      <GridSplitter x:Name="TreeGrip" Grid.Column="1" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                     ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ShowsPreview="True" AutomationProperties.Name="Šírka stromu priečinkov"/>
       <ContentPresenter x:Name="LeftHost" Grid.Column="2"/>
       <GridSplitter x:Name="PaneDivider" Grid.Column="3" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                     ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ShowsPreview="True" AutomationProperties.Name="Šírka panelov"/>
       <ContentPresenter x:Name="RightHost" Grid.Column="4"/>
+      <GridSplitter x:Name="PreviewGrip" Grid.Column="5" Width="9" Visibility="Collapsed" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ShowsPreview="True"/>
+      <Border x:Name="SidePreview" Grid.Column="6" Visibility="Collapsed" Padding="12" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="11"/>
     </Grid>
     </AdornerDecorator>
 
-    <Border Grid.Row="2" Grid.ColumnSpan="2" Background="{DynamicResource Footer}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="15,8">
+    <Border x:Name="CommandFooter" Grid.Row="2" Grid.ColumnSpan="2" Background="{DynamicResource Footer}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="15,8">
       <DockPanel LastChildFill="True">
         <DockPanel DockPanel.Dock="Top" x:Name="TransferBar" Visibility="Collapsed" Margin="0,0,0,9">
           <Button x:Name="CancelTransfer" DockPanel.Dock="Right" Style="{StaticResource Action}" Content="Zrušiť" Margin="6,0,0,0"/>
@@ -907,12 +1006,17 @@
             <ProgressBar x:Name="TransferMeter" Margin="0,6,0,0" Height="5" Maximum="1" BorderThickness="0" Foreground="{DynamicResource Accent}" Background="{DynamicResource Line}"/>
           </StackPanel>
         </DockPanel>
-        <Viewbox DockPanel.Dock="Left" Stretch="Uniform" StretchDirection="DownOnly" MaxHeight="34">
+        <Viewbox x:Name="CommandButtons" DockPanel.Dock="Left" Stretch="Uniform" StretchDirection="DownOnly" MaxHeight="34">
           <StackPanel x:Name="Commands" Orientation="Horizontal"/>
         </Viewbox>
         <TextBlock x:Name="Status" Foreground="{DynamicResource Muted}" FontSize="12" Margin="13,0,0,0"
                    VerticalAlignment="Center" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Text="Pripravené"/>
       </DockPanel>
+    </Border>
+    <Border x:Name="Notice" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+            Visibility="Collapsed" IsHitTestVisible="False" MaxWidth="670" Margin="0,0,0,44" Padding="16,9" CornerRadius="9"
+            Background="{DynamicResource MenuSurface}" BorderBrush="{DynamicResource ActiveLine}" BorderThickness="1">
+      <TextBlock Text="{Binding Text,ElementName=Status}" TextTrimming="CharacterEllipsis"/>
     </Border>
     <Grid x:Name="Preferences" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top"
           Margin="0,0,14,0" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
@@ -946,9 +1050,50 @@
         <Border.Effect><DropShadowEffect BlurRadius="22" ShadowDepth="5" Direction="270" Opacity=".38"/></Border.Effect>
       </Border>
       <Border Padding="15" Background="{DynamicResource MenuSurface}" BorderBrush="{DynamicResource MenuLine}" BorderThickness="1" CornerRadius="13">
-        <StackPanel Width="306">
-          <TextBlock Text="Zobrazenie súborov" FontWeight="SemiBold" FontSize="15"/>
-          <CheckBox x:Name="SinglePane" Foreground="{DynamicResource Text}" Margin="0,10,0,6" Content="Jeden panel (F11)"/>
+        <DockPanel Width="430">
+          <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Border Background="{DynamicResource Inset}" CornerRadius="8" Padding="2" Margin="0,0,41,0">
+              <UniformGrid Rows="1">
+                <RadioButton x:Name="LayoutPage" GroupName="ViewPage" Style="{StaticResource OptionSegment}" IsChecked="True" Content="Rozloženie"/>
+                <RadioButton x:Name="FilesPage" GroupName="ViewPage" Style="{StaticResource OptionSegment}" Content="Zobrazenie súborov"/>
+              </UniformGrid>
+            </Border>
+            <Button x:Name="CloseView" Style="{StaticResource Nav}" Width="32" Content="×" FontSize="20" ToolTip="Zavrieť" HorizontalAlignment="Right"/>
+          </Grid>
+          <ScrollViewer x:Name="ViewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <Grid>
+          <StackPanel x:Name="LayoutOptions">
+            <UniformGrid Columns="2" Margin="0,0,0,4">
+              <Button x:Name="FullLayout" Style="{StaticResource Action}" Margin="2" Padding="5,8">
+                <StackPanel>
+                  <Path Stroke="{DynamicResource Accent}" StrokeLineJoin="Round" StrokeThickness="1.4" Margin="0,0,0,6" HorizontalAlignment="Center"
+                        Data="M1,1 H69 V37 H1 Z M1,7 H69 M1,31 H69 M16,7 V31 M42,7 V31 M5,12 H12 M5,16 H12 M5,20 H10 M20,12 H38 M20,17 H38 M20,22 H34 M20,26 H30 M46,12 H65 M46,17 H65 M46,22 H61 M46,26 H57"/>
+                  <TextBlock Text="Úplné" FontWeight="SemiBold" TextAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="MinimalLayout" Style="{StaticResource Action}" Margin="2" Padding="5,8">
+                <StackPanel>
+                  <Path Stroke="{DynamicResource Accent}" StrokeLineJoin="Round" StrokeThickness="1.4" Margin="0,0,0,6" HorizontalAlignment="Center"
+                        Data="M1,1 H69 V37 H1 Z M1,7 H69 M35,7 V37 M6,13 H29 M6,19 H25 M6,25 H28 M6,31 H21 M40,13 H63 M40,19 H59 M40,25 H62 M40,31 H55"/>
+                  <TextBlock Text="Minimálne" FontWeight="SemiBold" TextAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </UniformGrid>
+            <DockPanel Margin="4,7,3,3">
+              <Button DockPanel.Dock="Right" x:Name="ToggleSidebar" Style="{StaticResource Nav}" Width="Auto" Padding="8,0" MinHeight="24" FontSize="11" Foreground="{DynamicResource Accent}"/>
+              <TextBlock Text="Bočný panel" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            </DockPanel>
+            <UniformGrid x:Name="SidebarOptions" Columns="2"/>
+            <TextBlock Text="Panely súborov" FontWeight="SemiBold" Margin="4,12,0,6"/>
+            <UniformGrid x:Name="PaneOptions" Columns="2"/>
+            <Border Background="{DynamicResource MenuDividerLine}" Height="1" Margin="4,12,4,10"/>
+            <UniformGrid Columns="2">
+              <ToggleButton x:Name="SinglePane" Style="{StaticResource LayoutSwitch}" Tag="{StaticResource SingleIcon}" Content="Jeden panel" ToolTip="F11"/>
+              <ToggleButton x:Name="ShowPreview" Style="{StaticResource LayoutSwitch}" Tag="{StaticResource PanelIcon}" Content="Bočný náhľad" ToolTip="Alt + P"/>
+            </UniformGrid>
+          </StackPanel>
+          <StackPanel x:Name="FileOptions" Visibility="Collapsed" Margin="2,0">
+          <UniformGrid x:Name="ModeChoices" Columns="5" Margin="0,0,0,10"/>
           <TextBlock Text="Nastavenia platia pre oba panely." Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,3,0,12"/>
           <Border Background="{DynamicResource MenuHover}" CornerRadius="7" Margin="0,0,0,15">
             <UniformGrid Rows="1" AutomationProperties.Name="Predvoľby zobrazenia">
@@ -999,6 +1144,9 @@
             </DockPanel>
           </Border>
         </StackPanel>
+          </Grid>
+        </ScrollViewer>
+        </DockPanel>
       </Border>
     </Grid>
     <Grid x:Name="ThemePanel" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,16,0"

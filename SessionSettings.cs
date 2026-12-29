@@ -40,10 +40,24 @@ namespace FileHelm
         }
     }
 
+    public sealed class PreferredView
+    {
+        public string Folder { get; set; }
+        public int Mode { get; set; }
+    }
+
+    public sealed class Visit
+    {
+        public string Path { get; set; }
+        public bool Folder { get; set; }
+        public int Count { get; set; }
+    }
+
     public sealed class SessionSettings
     {
         static readonly string SettingsPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FileHelm", "session.xml");
+        internal static string SizeDirectory { get { return Path.Combine(Path.GetDirectoryName(SettingsPath),"Cache"); } }
         static readonly string LegacyPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Priecinok", "session.xml");
         static readonly XmlSerializer Serializer = new XmlSerializer(typeof(SessionSettings));
@@ -55,6 +69,12 @@ namespace FileHelm
         public int LeftTab { get; set; }
         public int RightTab { get; set; }
         public bool SinglePane { get; set; }
+        public string[] HiddenSections { get; set; }
+        public bool NoHistory { get; set; }
+        public Visit[] Recent { get; set; }
+        public bool SidePreview { get; set; }
+        public double PreviewWidth { get; set; }
+        public PreferredView[] Views { get; set; }
         public bool CheckUpdates { get; set; }
         public string[] Expanded { get; set; }
         public PreferredProgram[] Programs { get; set; }

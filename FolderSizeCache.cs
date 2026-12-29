@@ -15,6 +15,7 @@ namespace FileHelm
             internal LinkedListNode<Entry> Position;
             internal FolderSize Size;
             internal int Created;
+            internal SizeStore Restored;
         }
 
         const int DisplayLimit = 16384;
@@ -56,21 +57,56 @@ namespace FileHelm
             return entry;
         }
 
+        internal bool TryEstimate(string path,out FolderSize size)
+        {
+            Entry entry;
+            if(entries.TryGetValue(path,out entry) && entry.Position!=null &&
+               entry.Restored!=null && entry.Restored.EstimatesOnly)
+            {
+                size=entry.Size;
+                return true;
+            }
+            size=new FolderSize();
+            return false;
+        }
+
         internal bool TryGet(string path, bool visible, bool monitored, out FolderSize size)
         {
             size = new FolderSize();
             Entry entry;
             if (!entries.TryGetValue(path, out entry) || entry.Position == null) return false;
             if (!monitored && unchecked((uint)(Environment.TickCount - entry.Created)) >= 60000) return false;
+            // Check the requested directory itself once. This also handles a
+            // replaced or renamed ancestor that was outside the saved subtree.
+            if(entry.Restored!=null)
+            {
+                if(entry.Restored.EstimatesOnly)return false;
+                if(entry.Restored.Identity(path)!=entry.Size.DirectoryId)
+                {
+                    Invalidate(path,true);
+                    return false;
+                }
+                entry.Restored=null;
+            }
             size = entry.Size;
             Touch(entry, visible);
             return true;
         }
 
-        internal void Store(string path, FolderSize size, bool visible)
+        internal IEnumerable<SizeStore.Row> Export(string root)
+        {
+            foreach(var list in new[]{displayed,subtrees})
+                foreach(var entry in list)
+                    if(entry.Path.StartsWith(root,StringComparison.OrdinalIgnoreCase) &&
+                       (entry.Restored==null || !entry.Restored.EstimatesOnly))
+                        yield return new SizeStore.Row{Path=entry.Path,Size=entry.Size,Displayed=list==displayed};
+        }
+
+        internal void Store(string path, FolderSize size, bool visible,SizeStore restored=null)
         {
             Entry entry = GetOrCreate(path);
             entry.Size = size;
+            entry.Restored=restored;
             entry.Created = Environment.TickCount;
             Touch(entry, visible);
         }

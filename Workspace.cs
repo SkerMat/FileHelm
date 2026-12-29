@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
@@ -20,7 +20,8 @@ namespace FileHelm
         {
             singlePane = single;
             switchPanel.IsEnabled=!single;
-            Find<CheckBox>("SinglePane").IsChecked = single;
+            Find<System.Windows.Controls.Primitives.ToggleButton>("SinglePane").IsChecked = single;
+            MarkPreset();
             var l = Find<ContentPresenter>("LeftHost");
             var r = Find<ContentPresenter>("RightHost");
             l.Visibility = single && active == right ? Visibility.Collapsed : Visibility.Visible;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -28,11 +28,13 @@ namespace FileHelm
                 Programs = programs.Select(p => new PreferredProgram { Extension = p.Key, Key = p.Value }).ToArray(),
                 RightActive = active == right, Light = theme == Theme.Light, Glass = theme == Theme.Glass,
                 Accent = accent.Id, Language = I18n.Code, Favorites = favorites.ToArray(),
-                FileList = CurrentFileView(),
+                FileList = CurrentFileView(), NoHistory = noHistory, Recent = recent.ToArray(),
+                SidePreview = previewOn, PreviewWidth = previewWidth, Views = views.ToArray(),
                 GlassTransparency = (int)glassLevel.Value, ShowHidden = showHidden,
                 LightGlass = glassLight.IsChecked == true, GlassBlur = (int)blurMode,
                 GlassTint = (int)tintLevel.Value, GlassPanels = (int)panelLevel.Value,
-                TreeWidth = treeWidth.ActualWidth, WindowWidth = bounds.Width, WindowHeight = bounds.Height,
+                HiddenSections = hiddenSections.ToArray(),
+                TreeWidth = sidebarVisible ? treeWidth.Width.Value : savedTreeWidth, WindowWidth = bounds.Width, WindowHeight = bounds.Height,
                 Maximized = window.WindowState == WindowState.Maximized
             };
         }
@@ -206,7 +208,7 @@ namespace FileHelm
             if (ShowDialog(I18n.T("Trvalo vymazať"), warning, null, I18n.T("Trvalo vymazať"), null, true) == null) return;
             Run(I18n.T("Trvalo odstraňujem položky…"), () => PerItem(items.OrderByDescending(i => i.FullPath.Length), i => i.Name, row =>
             {
-                try { FileOperations.DeletePermanently(row.FullPath); UpdateFavorites(row.FullPath, null); }
+                try { FileOperations.DeletePermanently(row.FullPath); journal.Barrier(); UpdateFavorites(row.FullPath, null); }
                 finally { folderSizes.Invalidate(row.FullPath, true); }
             }, I18n.T("Trvalo odstránené položky:")));
         }

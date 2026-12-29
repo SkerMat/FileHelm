@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -46,6 +46,12 @@ class Version12Tests
         Check(File.Exists(Path.Combine(root,names[0])) && !Directory.GetFiles(root,"*.tmp").Any(),"rename restored original");
         File.WriteAllText(Path.Combine(root,names[1]),"B.txt");
         Call("RenamePlan","Apply",(object)plans);
+        var journal=Activator.CreateInstance(T("Journal"),true);
+        Call(journal,"Begin");Call(journal,"Renamed",(object)plans);Call(journal,"End");
+        Action<string,string> moved=(s,d)=>{};
+        Call(journal,"Replay",false,moved);
+        Check(names.All(n=>File.Exists(Path.Combine(root,n))),"undo batch rename");
+        Call(journal,"Replay",true,moved);
         Check(File.ReadAllText(Path.Combine(root,"001-Š.txt"))=="A.txt" && File.Exists(Path.Combine(root,"003-.env")),"numbering and extensions");
     }
     static void Drag()

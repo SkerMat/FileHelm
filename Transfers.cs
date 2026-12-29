@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.ComponentModel;
@@ -143,7 +143,12 @@ namespace FileHelm
             {
                 if(progress==null) return;
                 progress.Display(Find<TextBlock>("TransferName"),Find<TextBlock>("TransferRate"),Find<ProgressBar>("TransferMeter"));
-                Find<DockPanel>("TransferBar").Visibility=Visibility.Visible;
+                var bar=Find<DockPanel>("TransferBar");
+                if(bar.Visibility!=Visibility.Visible)
+                {
+                    bar.Visibility=Visibility.Visible;
+                    UpdateFooter();
+                }
             };
         }
 
@@ -160,6 +165,7 @@ namespace FileHelm
                     progressTimer.Stop();
                     progress=null;
                     Find<DockPanel>("TransferBar").Visibility=Visibility.Collapsed;
+                    UpdateFooter();
                     if(clipboard==null) return;
                     try { clipboard.Finish(); }
                     catch(ExternalException) { Status(I18n.T("Schránka je momentálne nedostupná. Skús to znova.")); }

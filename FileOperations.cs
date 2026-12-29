@@ -11,7 +11,7 @@ using System.Threading;
 
 namespace FileHelm
 {
-    public sealed class FileRow : INotifyPropertyChanged
+    public sealed partial class FileRow : INotifyPropertyChanged
     {
         static CultureInfo Culture { get { return I18n.Culture; } }
 
@@ -38,6 +38,7 @@ namespace FileHelm
         public FileIcon Icon { get { return FileIcon.For(this); } }
         public string TypeText { get { return IsDirectory ? I18n.T("Priečinok") : Extension.Length == 0 ? I18n.T("Bez prípony") : Extension.Substring(1).ToUpperInvariant(); } }
         internal bool IsDirectoryLink { get; private set; }
+        internal long? SizeEstimate;
         internal bool SizeReady { get; private set; }
         internal bool SizeIncomplete { get; private set; }
         public string SizeText
@@ -45,7 +46,7 @@ namespace FileHelm
             get
             {
                 if (IsDirectoryLink) return "–";
-                if (!SizeReady) return "…";
+                if (!SizeReady) return SizeEstimate.HasValue ? "≈ " + FormatSize(SizeEstimate.Value) : "…";
                 if (SizeIncomplete && Length == 0) return "N/A";
                 return (SizeIncomplete ? "≥ " : "") + FormatSize(Length);
             }
@@ -55,7 +56,7 @@ namespace FileHelm
             get
             {
                 if (IsDirectoryLink) return I18n.T("Odkaz na priečinok sa do veľkosti nezapočítava.");
-                if (!SizeReady) return I18n.T("Počítam veľkosť…");
+                if (!SizeReady) return (SizeEstimate.HasValue ? SizeText + " · " : "") + I18n.T("Počítam veľkosť…");
                 if (SizeIncomplete && Length == 0) return I18n.T("Veľkosť sa nepodarilo zistiť.");
                 return SizeText + " (" + Length.ToString("N0", Culture) + " B)" +
                     (SizeIncomplete ? I18n.T(" · Časť obsahu je nedostupná.") : "");
@@ -68,6 +69,7 @@ namespace FileHelm
             Length = size.Bytes;
             SizeIncomplete = size.Incomplete;
             SizeReady = true;
+            SizeEstimate = null;
             var changed = PropertyChanged;
             if (changed == null) return;
             changed(this, new PropertyChangedEventArgs("SizeText"));
@@ -127,8 +129,8 @@ namespace FileHelm
             // in the tree are already included in their parent directory's size.
             internal readonly HashSet<FileRow> PendingTotal = new HashSet<FileRow>();
             internal FolderSize Total;
-            internal bool IsDrive;
-            internal long Capacity, Free;
+            internal DriveSpace Drive;
+            internal bool IsDrive { get { return Drive != null; } }
             internal int Skipped;
             internal bool Limited;
 
@@ -143,17 +145,43 @@ namespace FileHelm
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
         static extern bool GetDiskFreeSpaceEx(string directory, out long available, out long capacity, out long free);
 
+        internal sealed class DriveSpace
+        {
+            internal long Capacity, Free;
+            internal bool Available { get { return Capacity > 0 && Free >= 0 && Free <= Capacity; } }
+            internal long Used { get { return Capacity - Free; } }
+            internal double Fraction { get { return Available ? (double)Used / Capacity : 0; } }
+            internal string Summary
+            {
+                get { return Available ? I18n.T("Obsadené: ") + FileRow.FormatSize(Used) + I18n.T(" z ") +
+                    FileRow.FormatSize(Capacity) : I18n.T("Kapacita nedostupná"); }
+            }
+            internal string Detail
+            {
+                get { return Available ? I18n.T("Obsadené: ") + FileRow.FormatSize(Used) + " (" + Fraction.ToString("P1") +
+                    I18n.T(")\nVoľné: ") + FileRow.FormatSize(Free) + I18n.T("\nKapacita: ") + FileRow.FormatSize(Capacity)
+                    : I18n.T("Veľkosť disku sa nepodarilo zistiť."); }
+            }
+        }
+
+        // Query the volume only at its root, independently of any file filters or cached scan.
+        internal static DriveSpace ReadDriveSpace(string fullPath)
+        {
+            string root = Path.GetPathRoot(fullPath);
+            if (!PathComparer.Equals(fullPath.TrimEnd('\\'), root.TrimEnd('\\'))) return null;
+            var drive = new DriveSpace();
+            long available;
+            if (!GetDiskFreeSpaceEx(root.TrimEnd('\\') + "\\", out available, out drive.Capacity, out drive.Free))
+                drive.Capacity = 0;
+            return drive;
+        }
+
         internal static Listing List(string path, bool hidden, string query, bool recursive, CancellationToken token)
         {
             var result = new Listing();
+            var matcher = new SearchQuery(query);
             var root = new DirectoryInfo(path);
-            result.IsDrive = PathComparer.Equals(root.FullName.TrimEnd('\\'), Path.GetPathRoot(root.FullName).TrimEnd('\\'));
-            if (result.IsDrive)
-            {
-                long available;
-                if (!GetDiskFreeSpaceEx(root.FullName.TrimEnd('\\') + "\\", out available, out result.Capacity, out result.Free))
-                    result.Capacity = 0;
-            }
+            result.Drive = ReadDriveSpace(root.FullName);
             var pending = new Stack<DirectoryInfo>();
             pending.Push(root);
             while (pending.Count > 0)
@@ -172,7 +200,7 @@ namespace FileHelm
                             bool visible = hidden || (attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0;
                             if (recursive && !result.Limited && visible && item is DirectoryInfo && !attributes.HasFlag(FileAttributes.ReparsePoint))
                                 pending.Push((DirectoryInfo)item);
-                            bool match = visible && !result.Limited && (query.Length == 0 || item.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
+                            bool match = visible && !result.Limited && (query.Length == 0 || matcher.Matches(item, token));
                             if (match && recursive && result.Rows.Count == SearchLimit)
                             {
                                 result.Limited = true;
@@ -442,6 +470,25 @@ namespace FileHelm
             }
         }
 
+        internal static void SyncFile(string source,string target,bool replace,Action recheck)
+        {
+            var temp=TemporaryPath(Path.GetDirectoryName(target));
+            try
+            {
+                Copy(source,temp,false,null);
+                recheck();
+                Publish(temp,target,false,replace);
+            }
+            finally{Cleanup(temp);}
+        }
+
+        internal static void Relocate(string source,string destination)
+        {
+            bool directory=Directory.Exists(source);
+            ValidateTransfer(source,Path.GetDirectoryName(destination),directory);
+            TransferCore(source,destination,directory,true,false,null);
+        }
+
         static void TransferCore(string source, string destination, bool directory, bool move, bool overwrite, TransferProgress progress)
         {
             if (progress != null) progress.Check();
@@ -675,7 +722,7 @@ namespace FileHelm
         }
     }
 
-    internal static class RecycleBin
+    internal static partial class RecycleBin
     {
         [ComImport, Guid("3ad05575-8857-4850-9277-11b85bdb8e09")]
         class FileOperation { }
@@ -712,8 +759,9 @@ namespace FileHelm
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, PreserveSig = false)]
         static extern void SHCreateItemFromParsingName(string path, IntPtr context, ref Guid interfaceId, out IShellItem item);
 
-        internal static void Delete(string path)
+        internal static byte[] Delete(string path)
         {
+            var sink=new Sink();
             var operation = (IFileOperation)new FileOperation();
             IShellItem item = null;
             try
@@ -727,12 +775,14 @@ namespace FileHelm
                 operation.SetOperationFlags(Silent | NoConfirmation | AllowUndo | NoErrorUi | EarlyFailure | RecycleOnDelete);
                 Guid id = typeof(IShellItem).GUID;
                 SHCreateItemFromParsingName(path, IntPtr.Zero, ref id, out item);
-                operation.DeleteItem(item, IntPtr.Zero);
+                var observer=Marshal.GetComInterfaceForObject(sink,typeof(IProgressSink));
+                try{operation.DeleteItem(item,observer);}finally{Marshal.Release(observer);}
                 operation.PerformOperations();
                 bool aborted;
                 operation.GetAnyOperationsAborted(out aborted);
                 if (aborted || File.Exists(path) || Directory.Exists(path))
                     throw new IOException(I18n.T("Položku sa nepodarilo presunúť do Koša: ") + path);
+                return sink.Identifier;
             }
             finally
             {

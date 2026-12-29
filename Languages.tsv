@@ -312,3 +312,70 @@ Stiahnuť z GitHubu, overiť a reštartovať FileHelm? Nastavenia zostanú zacho
 Aktualizovať	Update	Aktualisieren	Mettre à jour	Actualizar	Оновити	Обновить
 Sťahujem aktualizáciu…	Downloading update…	Update wird heruntergeladen…	Téléchargement de la mise à jour…	Descargando actualización…	Завантаження оновлення…	Загрузка обновления…
 Aktualizácie sa nepodarilo skontrolovať.	Unable to check for updates.	Updatesuche fehlgeschlagen.	Échec de la recherche de mises à jour.	No se pudo buscar actualizaciones.	Не вдалося перевірити оновлення.	Не удалось проверить обновления.
+Nástroje	Tools	Werkzeuge	Outils	Herramientas	Інструменти	Инструменты
+História	History	Verlauf	Historique	Historial	Історія	История
+Porovnať panely	Compare panes	Seiten vergleichen	Comparer les volets	Comparar paneles	Порівняти панелі	Сравнить панели
+Duplikáty	Duplicates	Duplikate	Doublons	Duplicados	Дублікати	Дубликаты
+Analyzované:	Analyzed:	Analysiert:	Analysé :	Analizado:	Проаналізовано:	Проанализировано:
+Analýza miesta	Disk usage	Speicherbelegung	Espace disque	Uso de espacio	Місце на диску	Место на диске
+Ukladať históriu	Save history	Verlauf speichern	Garder l’historique	Guardar historial	Зберігати історію	Сохранять историю
+Žiadne položky	No items	Keine Einträge	Aucun élément	Sin elementos	Немає елементів	Нет элементов
+Nedávne	Recent	Zuletzt geöffnet	Récents	Recientes	Нещодавні	Недавние
+Časté priečinky	Frequent folders	Häufige Ordner	Dossiers fréquents	Carpetas frecuentes	Часті папки	Частые папки
+Súbory	Files	Dateien	Fichiers	Archivos	Файли	Файлы
+Vymazať históriu	Clear history	Verlauf löschen	Effacer l’historique	Borrar historial	Очистити історію	Очистить историю
+Bočný náhľad (Alt + P)	Preview pane (Alt + P)	Vorschau (Alt + P)	Volet d’aperçu (Alt + P)	Vista previa (Alt + P)	Панель перегляду (Alt + P)	Панель просмотра (Alt + P)
+Podrobnosti	Details	Details	Détails	Detalles	Подробиці	Подробности
+Malé	Small	Klein	Petit	Pequeño	Малі	Мелкие
+Dlaždice	Tiles	Kacheln	Mosaïques	Mosaicos	Плитки	Плитки
+Stredné	Medium	Mittel	Moyen	Mediano	Середні	Средние
+Iba vpravo	Right only	Nur rechts	À droite	Solo derecha	Лише праворуч	Только справа
+Iba vľavo	Left only	Nur links	À gauche	Solo izquierda	Лише ліворуч	Только слева
+Konflikt typu	Type conflict	Typkonflikt	Types différents	Conflicto de tipo	Конфлікт типів	Конфликт типов
+Odlišný obsah	Different content	Anderer Inhalt	Contenu différent	Contenido distinto	Різний вміст	Разное содержимое
+Položka sa zmenila: 	Item changed: 	Eintrag geändert: 	Élément modifié : 	Elemento modificado: 	Елемент змінено: 	Элемент изменён:
+Otvorte dva rôzne priečinky.	Open two separate folders.	Zwei getrennte Ordner öffnen.	Ouvrez deux dossiers distincts.	Abre dos carpetas separadas.	Відкрийте дві окремі папки.	Откройте две отдельные папки.
+Rozdiel	Difference	Unterschied	Différence	Diferencia	Різниця	Разница
+Cesta	Path	Pfad	Chemin	Ruta	Шлях	Путь
+Bez výberu sa použijú všetky rozdiely. Cieľové súbory navyše zostanú zachované.	Select rows or leave all unselected to sync all differences. Extra destination files are kept.	Ohne Auswahl werden alle Unterschiede synchronisiert. Zusätzliche Zieldateien bleiben erhalten.	Sans sélection, toutes les différences seront synchronisées. Les fichiers supplémentaires seront conservés.	Sin selección se sincronizarán todas las diferencias. Se conservan los archivos adicionales del destino.	Без вибору синхронізуються всі відмінності. Додаткові файли в цільовій папці залишаться.	Без выделения синхронизируются все различия. Дополнительные файлы в папке назначения сохранятся.
+← Doľava	← To left	← Nach links	← À gauche	← A la izquierda	← Ліворуч	← Влево
+Doprava →	To right →	Nach rechts →	À droite →	A la derecha →	Праворуч →	Вправо →
+Synchronizovať	Synchronize	Synchronisieren	Synchroniser	Sincronizar	Синхронізувати	Синхронизировать
+Priečinky oddeľte bodkočiarkou.	Separate folders with a semicolon.	Ordner mit Semikolon trennen.	Séparez les dossiers par un point-virgule.	Separa las carpetas con punto y coma.	Розділяйте папки крапкою з комою.	Разделяйте папки точкой с запятой.
+Pridať priečinok	Add folder	Ordner hinzufügen	Ajouter un dossier	Añadir carpeta	Додати папку	Добавить папку
+Skupina	Group	Gruppe	Groupe	Grupo	Група	Группа
+Ponechať prvú kópiu	Keep first copy	Erste Kopie behalten	Garder la première copie	Conservar primera copia	Залишити першу копію	Оставить первую копию
+Obsah	Content	Inhalt	Contenu	Contenido	Вміст	Содержимое
+Možná úspora	Potential savings	Mögliche Ersparnis	Gain potentiel	Ahorro posible	Можна звільнити	Можно освободить
+Odstránenie vyžaduje kontrolu obsahu.	Search by content to enable removal.	Zum Löschen nach Inhalt suchen.	Cherchez par contenu pour activer la suppression.	Busca por contenido para poder eliminar.	Для видалення виконайте пошук за вмістом.	Для удаления выполните поиск по содержимому.
+Ostatné	Other	Sonstige	Autres	Otros	Інше	Другое
+Disk	Drive	Laufwerk	Disque	Unidad	Диск	Диск
+Mapa	Map	Karte	Carte	Mapa	Карта	Карта
+Malé položky sú na mape zväčšené pre čitateľnosť.	Small items are enlarged for readability.	Kleine Einträge werden zur besseren Lesbarkeit vergrößert.	Les petits éléments sont agrandis pour faciliter la lecture.	Los elementos pequeños se amplían para facilitar la lectura.	Малі елементи збільшено для зручності читання.	Мелкие элементы увеличены для удобства чтения.
+Predchádzajúca strana	Previous page	Vorherige Seite	Page précédente	Página anterior	Попередня сторінка	Предыдущая страница
+Ďalšia strana	Next page	Nächste Seite	Page suivante	Página siguiente	Наступна сторінка	Следующая страница
+Položky	Items	Elemente	Éléments	Elementos	Елементи	Элементы
+Najväčšie súbory	Largest files	Größte Dateien	Fichiers volumineux	Archivos más grandes	Найбільші файли	Самые большие файлы
+Otvoriť priečinok	Open folder	Ordner öffnen	Ouvrir le dossier	Abrir carpeta	Відкрити папку	Открыть папку
+Vrátiť späť	Undo	Rückgängig	Annuler l’action	Deshacer	Скасувати дію	Отменить действие
+Znova	Redo	Wiederholen	Rétablir	Rehacer	Повторити	Повторить
+Operácie	Operations	Vorgänge	Opérations	Operaciones	Операції	Операции
+Rozloženie	Layout	Layout	Disposition	Distribución	Компонування	Компоновка
+Úplné	Full	Vollständig	Complète	Completa	Повне	Полная
+Minimálne	Minimal	Minimal	Minimale	Mínima	Мінімальне	Минимальная
+Bočný panel	Sidebar	Seitenleiste	Barre latérale	Barra lateral	Бічна панель	Боковая панель
+Panely súborov	File panes	Dateibereiche	Volets de fichiers	Paneles de archivos	Панелі файлів	Панели файлов
+Jeden panel	Single pane	Ein Bereich	Volet unique	Un panel	Одна панель	Одна панель
+Bočný náhľad	Preview pane	Vorschau	Volet d’aperçu	Vista previa	Панель перегляду	Панель просмотра
+Rýchly prístup	Quick access	Schnellzugriff	Accès rapide	Acceso rápido	Швидкий доступ	Быстрый доступ
+Obľúbené	Favorites	Favoriten	Favoris	Favoritos	Обране	Избранное
+Karty	Tabs	Tabs	Onglets	Pestañas	Вкладки	Вкладки
+Disky	Drives	Laufwerke	Lecteurs	Unidades	Диски	Диски
+Adresný riadok	Address bar	Adressleiste	Barre d’adresse	Barra de dirección	Адресний рядок	Адресная строка
+Vyhľadávanie	Search	Suche	Recherche	Búsqueda	Пошук	Поиск
+Súhrn položiek	Item summary	Zusammenfassung	Récapitulatif	Resumen	Відомості	Сводка
+Spodná lišta	Bottom bar	Untere Leiste	Barre du bas	Barra inferior	Нижня панель	Нижняя панель
+Skryť všetko	Hide all	Alle ausblenden	Tout masquer	Ocultar todo	Сховати все	Скрыть всё
+Zobraziť všetko	Show all	Alle einblenden	Tout afficher	Mostrar todo	Показати все	Показать всё
+NÁSTROJE	TOOLS	WERKZEUGE	OUTILS	HERRAMIENTAS	ІНСТРУМЕНТИ	ИНСТРУМЕНТЫ
+Prepočítať veľkosti	Recalculate sizes	Größen neu berechnen	Recalculer les tailles	Recalcular tamaños	Перерахувати розміри	Пересчитать размеры

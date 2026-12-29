@@ -24,9 +24,9 @@ using System.Windows.Threading;
 
 [assembly: AssemblyTitle("FileHelm")]
 [assembly: AssemblyProduct("FileHelm")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
-[assembly: AssemblyInformationalVersion("1.2.0")]
+[assembly: AssemblyVersion("1.3.1.0")]
+[assembly: AssemblyFileVersion("1.3.1.0")]
+[assembly: AssemblyInformationalVersion("1.3.1")]
 [assembly: AssemblyDescription("Dvojpanelový správca súborov")]
 
 namespace FileHelm
@@ -145,6 +145,7 @@ namespace FileHelm
         Explorer(string[] args, SessionSettings session)
         {
             I18n.Select(session.Language);
+            folderSizes.UseStorage(SessionSettings.SizeDirectory);
             foreach (var path in session.Favorites ?? new string[0])
                 if (!string.IsNullOrWhiteSpace(path) && !favorites.Contains(path, StringComparer.OrdinalIgnoreCase))
                     favorites.Add(path);
@@ -178,7 +179,7 @@ namespace FileHelm
                 if (working) { e.Cancel = true; Status(I18n.T("Počkajte na dokončenie operácie.")); return; }
                 if (!changingLanguage) CaptureSession().Save();
             };
-            window.Closed += delegate { closing = true; left.Stop(); right.Stop(); folderSizes.Dispose(); };
+            window.Closed += delegate { closing = true; RefreshPreview(); left.Stop(); right.Stop(); folderSizes.Dispose(); };
 
             var toolbar = Find<StackPanel>("Toolbar");
             var commands = Find<StackPanel>("Commands");
@@ -188,7 +189,7 @@ namespace FileHelm
             hiddenButton = AddButton(toolbar, "EyeIcon", I18n.T("Skryté"), null, ToggleHidden);
             hiddenButton.ToolTip = I18n.T("Zobraziť skryté a systémové položky (Ctrl + H)");
             viewButton = AddButton(toolbar, "ListIcon", I18n.T("Zobrazenie"), null, ToggleViewPanel);
-            viewButton.ToolTip = I18n.T("Veľkosť ikon, textu a rozostupy riadkov");
+            viewButton.ToolTip = I18n.T("Rozloženie")+"  ·  "+I18n.T("Zobrazenie súborov");
             viewPanel = Find<Grid>("ViewPanel");
             iconSize = Find<Slider>("IconSize");
             nameSize = Find<Slider>("NameSize");
@@ -273,6 +274,10 @@ namespace FileHelm
             permanent.ToolTip = I18n.T("Trvalo vymazať bez použitia Koša");
             permanent.SetResourceReference(Control.ForegroundProperty, "Danger");
 
+            var undoButton=AddButton(commands,"BackIcon",null,null,()=>Replay(false));
+            var redoButton=AddButton(commands,"ForwardIcon",null,null,()=>Replay(true));
+            undoButton.ToolTip=I18n.T("Vrátiť späť")+"  Ctrl+Z";
+            redoButton.ToolTip=I18n.T("Znova")+"  Ctrl+Y";
             tree = Find<TreeView>("Tree");
             status = Find<TextBlock>("Status");
             left = new Pane(this, Find<ContentPresenter>("LeftHost"), I18n.T("Ľavý panel"));
@@ -288,7 +293,7 @@ namespace FileHelm
             Activate(session.RightActive ? right : left);
             SetupUpdates(session);
             SetupTransferBar();
-            Find<CheckBox>("SinglePane").Click += delegate { SetSinglePane(!singlePane); };
+            Find<ToggleButton>("SinglePane").Click += delegate { SetSinglePane(!singlePane); };
 
             string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
@@ -297,6 +302,8 @@ namespace FileHelm
             AddQuickLink("FileIcon", I18n.T("Dokumenty"), documents);
             AddQuickLink("DownloadIcon", I18n.T("Stiahnuté súbory"), Downloads(home));
             AddQuickLink("PictureIcon", I18n.T("Obrázky"), Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
+            SetupTools(session);
+            SetupLayout(session);
             RenderFavorites();
             tree.SelectedItemChanged += delegate
             {
@@ -349,7 +356,14 @@ namespace FileHelm
             themePanel.Visibility = Visibility.Collapsed;
             bool open = viewPanel.Visibility != Visibility.Visible;
             viewPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-            if (open) iconSize.Focus();
+            if (open)
+            {
+                MarkMode();MarkPreset();
+                var layout=Find<RadioButton>("LayoutPage");
+                layout.IsChecked=true;
+                Find<ScrollViewer>("ViewScroll").ScrollToTop();
+                layout.Focus();
+            }
         }
 
         FileListSettings CurrentFileView()
@@ -691,7 +705,7 @@ namespace FileHelm
         void AddQuickLink(string icon, string label, string path)
         {
             if (string.IsNullOrEmpty(path)) return;
-            var button = new Button { Style = Style("Side"), Content = LabeledIcon(icon, label, null, "Accent"), ToolTip = path };
+            var button = new Button { Style = Style("Side"), MinHeight=27, Content = LabeledIcon(icon, label, null, "Accent"), ToolTip = path };
             AutomationProperties.SetName(button, label);
             button.Click += delegate { active.Go(path); };
             Find<StackPanel>("QuickLinks").Children.Add(button);
@@ -793,6 +807,7 @@ namespace FileHelm
         void Activate(Pane pane)
         {
             active = pane;
+            RefreshPreview();
             left.SetActive(pane == left);
             right.SetActive(pane == right);
             UpdateActions();
@@ -821,6 +836,11 @@ namespace FileHelm
         {
             status.Text = message;
             status.ToolTip = message;
+            if(!Shown("CommandButtons") && !closing)
+            {
+                Find<Border>("Notice").Visibility=Visibility.Visible;
+                noticeTimer.Stop();noticeTimer.Start();
+            }
         }
 
         void ToggleHidden()
@@ -855,7 +875,9 @@ namespace FileHelm
             }
             var modifiers = Keyboard.Modifiers;
             bool editing = Keyboard.FocusedElement is TextBox;
-            if (modifiers == ModifierKeys.None && key == Key.F11 && !e.IsRepeat) SetSinglePane(!singlePane);
+            if (modifiers == ModifierKeys.Alt && key == Key.P && !e.IsRepeat) TogglePreview(!previewOn);
+            else if (!editing && modifiers == ModifierKeys.Control && (key==Key.Z || key==Key.Y) && !e.IsRepeat) Replay(key==Key.Y);
+            else if (modifiers == ModifierKeys.None && key == Key.F11 && !e.IsRepeat) SetSinglePane(!singlePane);
             else if (modifiers == ModifierKeys.Control && key == Key.T) active.NewTab(null);
             else if (modifiers == ModifierKeys.Control && key == Key.W) active.CloseTab(active.TabIndex);
             else if (modifiers == ModifierKeys.Control && (key == Key.PageDown || key == Key.PageUp)) active.NextTab(key == Key.PageDown ? 1 : -1);
@@ -901,6 +923,7 @@ namespace FileHelm
             Status(activity);
             try
             {
+                journal.Begin();
                 var completion = new TaskCompletionSource<string>();
                 var worker = new Thread(delegate()
                 {
@@ -920,6 +943,7 @@ namespace FileHelm
             }
             finally
             {
+                journal.End();
                 working = false;
                 if (finished != null) finished();
                 left.Refresh();
@@ -933,8 +957,11 @@ namespace FileHelm
             string target = System.IO.Path.Combine(destination, System.IO.Path.GetFileName(source));
             try
             {
-                target = FileOperations.TransferTracked(source, destination, move, resolve, progress);
+                bool replaced=false;
+                target = FileOperations.TransferTracked(source, destination, move,c=>{resolve(c);replaced=c.Overwrite;}, progress);
                 if (target == null) return false;
+                if (!replaced && source!=target) journal.Transferred(source,target,move);
+                else if(replaced) journal.Barrier();
                 if (move) UpdateFavorites(source, target);
                 return true;
             }
@@ -991,6 +1018,7 @@ namespace FileHelm
             Run(I18n.T("Vytváram priečinok…"), delegate
             {
                 string path = FileOperations.CreateFolder(folder, name);
+                journal.ForgetRedo();
                 folderSizes.Invalidate(path, true);
                 return I18n.T("Vytvorený priečinok: ") + System.IO.Path.GetFileName(path);
             });
@@ -1008,6 +1036,7 @@ namespace FileHelm
             {
                 string target = FileOperations.ChildPath(System.IO.Path.GetDirectoryName(item.FullPath), name);
                 FileOperations.Rename(item, target);
+                journal.Transferred(item.FullPath,target,true);
                 UpdateFavorites(item.FullPath, target);
                 folderSizes.Invalidate(item.FullPath, true);
                 folderSizes.Invalidate(target, true);
@@ -1022,9 +1051,7 @@ namespace FileHelm
             if (!Dialog(I18n.T("Presunúť do Koša"), items.Length == 1 ? items[0].FullPath : I18n.T("Počet vybraných položiek: ") + items.Length, I18n.T("Presunúť"))) return;
             Run(I18n.T("Presúvam do Koša…"), () => PerItem(items, row => row.Name, row =>
             {
-                FileOperations.Recycle(row.FullPath);
-                UpdateFavorites(row.FullPath, null);
-                folderSizes.Invalidate(row.FullPath, true);
+                RecycleTracked(row.FullPath);
             }, I18n.T("Položky presunuté do Koša:")));
         }
 
@@ -1043,6 +1070,7 @@ namespace FileHelm
             Run(I18n.T("Komprimujem položky…"), delegate
             {
                 string path = FileOperations.Compress(items, folder, name);
+                journal.ForgetRedo();
                 folderSizes.Invalidate(path, false);
                 return I18n.T("Vytvorený archív: ") + System.IO.Path.GetFileName(path);
             });
@@ -1063,6 +1091,7 @@ namespace FileHelm
                 Func<FileRow, string> unpack = row =>
                 {
                     string path = FileOperations.Extract(row.FullPath, destination);
+                    journal.ForgetRedo();
                     folderSizes.Invalidate(path, true);
                     return path;
                 };
@@ -1304,12 +1333,14 @@ namespace FileHelm
             if (!programs.TryGetValue(file.Extension, out key))
             {
                 Process.Start(new ProcessStartInfo(file.FullPath) { UseShellExecute = true });
+                Remember(file.FullPath,false);
                 return;
             }
             OpenWithProgram program;
             try { program = OpenWithProgram.Find(file.Extension, key); }
             catch (FileNotFoundException) { ChooseProgram(file); return; }
             program.Open(file.FullPath);
+            Remember(file.FullPath,false);
         }
 
         void ChooseProgram(FileRow file)
@@ -1372,6 +1403,7 @@ namespace FileHelm
             var selected = list.SelectedItem as OpenWithProgram;
             if (selected == null) return;
             selected.Open(file.FullPath);
+            Remember(file.FullPath,false);
             if (!remember) return;
             if (selected.SystemDefault) programs.Remove(extension);
             else programs[extension] = selected.Key;
@@ -1446,6 +1478,7 @@ namespace FileHelm
                 breadcrumbs = Find<StackPanel>("Breadcrumbs");
                 addressEditor = Find<Grid>("AddressEditor");
                 query = Find<TextBox>("Query");
+                query.ToolTip = "*.pdf   ·   *.mp4 size:>500MB\next:jpg,png   ·   date:today\ndate:>=2025-01-01   ·   content:\"FileHelm\"";
                 Files = Find<ListView>("Files");
                 AutomationProperties.SetName(Files, title + I18n.T(" – súbory"));
                 Find<TextBlock>("PanelTitle").Text = title;
@@ -1486,6 +1519,7 @@ namespace FileHelm
                 root.PreviewMouseDown += delegate { app.Activate(this); };
                 root.GotKeyboardFocus += delegate { app.Activate(this); };
                 SetupWorkspace();
+                SetupModes();
 
                 addressBar.SizeChanged += delegate { BuildBreadcrumbs(); };
                 addressBar.MouseLeftButtonDown += delegate(object sender, MouseButtonEventArgs e)
@@ -1517,10 +1551,13 @@ namespace FileHelm
                     debounce.Stop();
                     debounce.Start();
                 };
+                Find<Grid>("SearchRow").LostKeyboardFocus+=delegate{
+                    query.Dispatcher.BeginInvoke(new Action(HideTemporarySearch),DispatcherPriority.Background);
+                };
                 query.KeyDown += delegate(object sender, KeyEventArgs e)
                 {
                     if (e.Key == Key.Enter) { Refresh(); e.Handled = true; }
-                    else if (e.Key == Key.Escape) { query.Clear(); Refresh(); Files.Focus(); e.Handled = true; }
+                    else if (e.Key == Key.Escape) { ClearSearch(); Files.Focus(); HideTemporarySearch(); e.Handled = true; }
                 };
                 UpdateNavigation();
             }
@@ -1682,6 +1719,7 @@ namespace FileHelm
                     bool partial = selected.Any(row => row.SizeIncomplete || row.IsDirectoryLink);
                     total = (partial ? "≥ " : "") + FileRow.FormatSize(selected.Sum(row => row.Length)) + (waiting ? " …" : "");
                 }
+                if(app.active==this) app.RefreshPreview();
                 selectionInfo.Text = selected.Length == 0 ? "" : I18n.T("Výber: ") + selected.Length + "  ·  " + total;
                 app.UpdateActions();
             }
@@ -1753,6 +1791,8 @@ namespace FileHelm
 
             internal void FocusLocation()
             {
+                Find<DockPanel>("AddressRow").Visibility=Visibility.Visible;
+                Header();
                 CloseAddressMenu();
                 if (addressEditor.Visibility != Visibility.Visible)
                 {
@@ -1771,6 +1811,8 @@ namespace FileHelm
                 addressBar.Visibility = Visibility.Visible;
                 location.Text = Folder ?? "";
                 if (returnFocus) Files.Focus();
+                Find<DockPanel>("AddressRow").Visibility=Show(app.Shown("AddressRow"));
+                Header();
             }
 
             Button Crumb(string label, string path)
@@ -1952,6 +1994,8 @@ namespace FileHelm
             }
             internal void FocusQuery(bool recursiveSearch)
             {
+                Find<Grid>("SearchRow").Visibility=Visibility.Visible;
+                Header();
                 bool changed = deep != recursiveSearch;
                 deep = recursiveSearch;
                 UpdateSearchMode();
@@ -1972,7 +2016,7 @@ namespace FileHelm
                 var selected = Files.SelectedItem as FileRow;
                 if (!Ready || selected == null) return;
                 if (selected.IsDirectory) Go(selected.FullPath);
-                else if (selected.IsArchive) app.BrowseArchive(selected.FullPath);
+                else if (selected.IsArchive) { app.Remember(selected.FullPath,false); app.BrowseArchive(selected.FullPath); }
                 else
                 {
                     try { app.OpenFile(selected); }
@@ -2072,29 +2116,20 @@ namespace FileHelm
                 diskBar.Visibility = Visibility.Collapsed;
                 if (listing.IsDrive)
                 {
-                    if (listing.Capacity <= 0 || listing.Free < 0 || listing.Free > listing.Capacity)
-                    {
-                        usageInfo.Text = I18n.T("Kapacita nedostupná");
-                        usage.ToolTip = I18n.T("Veľkosť disku sa nepodarilo zistiť.");
-                        return;
-                    }
-                    long used = listing.Capacity - listing.Free;
-                    double fraction = (double)used / listing.Capacity;
-                    diskBar.Visibility = Visibility.Visible;
-                    diskFill.Width = diskBar.Width * fraction;
-                    diskFill.SetResourceReference(Border.BackgroundProperty, fraction >= .9 ? "Danger" : "Accent");
-                    usageInfo.Text = I18n.T("Obsadené: ") + FileRow.FormatSize(used) + I18n.T(" z ") + FileRow.FormatSize(listing.Capacity);
-                    usage.ToolTip = I18n.T("Obsadené: ") + FileRow.FormatSize(used) + " (" + fraction.ToString("P1") +
-                        I18n.T(")\nVoľné: ") + FileRow.FormatSize(listing.Free) + I18n.T("\nKapacita: ") + FileRow.FormatSize(listing.Capacity);
+                    usageInfo.Text = listing.Drive.Summary;
+                    usage.ToolTip = listing.Drive.Detail;
+                    SetDriveBar(listing.Drive, diskBar, diskFill);
                     return;
                 }
                 bool waiting = listing.PendingTotal.Count > 0;
                 var total = listing.Total;
+                bool estimated = waiting && !total.Incomplete && listing.PendingTotal.All(r => r.SizeEstimate.HasValue);
+                if (estimated) total.Bytes += listing.PendingTotal.Sum(r => r.SizeEstimate.Value);
                 string size = total.Incomplete && total.Bytes == 0 && !waiting ? I18n.T("nedostupná")
-                    : (total.Incomplete ? "≥ " : "") + FileRow.FormatSize(total.Bytes) + (waiting ? " …" : "");
+                    : (estimated ? "≈ " : total.Incomplete ? "≥ " : "") + FileRow.FormatSize(total.Bytes) + (waiting ? " …" : "");
                 usageInfo.Text = I18n.T("Veľkosť priečinka: ") + size;
                 usage.ToolTip = I18n.T("Celý priečinok vrátane skrytých položiek a podpriečinkov, bez odkazov na priečinky.") +
-                    "\n" + total.Bytes.ToString("N0") + " B" + (waiting ? I18n.T(" · Počítam…") : "") +
+                    "\n" + (estimated ? "≈ " : "") + total.Bytes.ToString("N0") + " B" + (waiting ? I18n.T(" · Počítam…") : "") +
                     (total.Incomplete ? I18n.T("\nČasť obsahu je nedostupná.") : "");
             }
 
@@ -2176,7 +2211,7 @@ namespace FileHelm
                 loading = true;
                 loadingDestination = folder;
                 app.UpdateActions();
-                string filter = restore != null ? (restore.Query ?? "").Trim() : navigating ? "" : query.Text.Trim();
+                string filter = restore != null ? (app.Shown("SearchRow") ? restore.Query ?? "" : "").Trim() : navigating ? "" : query.Text.Trim();
                 bool hidden = app.showHidden;
                 bool search = filter.Length > 0 && (restore != null ? restore.Deep : !navigating && deep);
                 var keep = !navigating ? Selected().Select(row => row.FullPath).ToArray() :
@@ -2199,16 +2234,19 @@ namespace FileHelm
                     if (navigating)
                     {
                         Folder = folder;
+                        if (restore == null) app.Remember(folder,true);
+                        ApplyMode();
                         RenderTabs();
                         HighlightDrive();
                         addressBar.ToolTip = Folder;
                         BuildBreadcrumbs();
                         DisplayLocation();
                         suppressQuery = true;
-                        query.Text = restore == null ? "" : restore.Query ?? "";
+                        query.Text = restore == null || !app.Shown("SearchRow") ? "" : restore.Query ?? "";
                         suppressQuery = false;
                         if (restore != null) deep = restore.Deep;
-                        typeFilter = restore == null ? null : I18n.LoadFilter(restore.Type);
+                        typeFilter = restore == null || !app.Shown("SearchRow") ? null : I18n.LoadFilter(restore.Type);
+                        HideTemporarySearch();
                         UpdateSearchMode();
                         UpdateTypeFilter();
                         if (historyDestination < 0)

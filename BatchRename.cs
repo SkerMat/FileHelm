@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +18,7 @@ namespace FileHelm
         internal readonly string Source, Target;
         readonly bool folder;
         string temporary;
-        RenamePlan(FileRow item,string name)
+        internal RenamePlan(FileRow item,string name)
         {
             Old=item.Name; New=name; Source=item.FullPath; folder=item.IsDirectory;
             if(name.Length>255) throw new IOException(I18n.T("Neplatný názov: ")+name);
@@ -169,6 +169,7 @@ namespace FileHelm
             Run(I18n.T("Premenúvam položku…"),delegate
             {
                 RenamePlan.Apply(plans);
+                journal.Renamed(plans);
                 foreach(var p in plans) {folderSizes.Invalidate(p.Source,true);folderSizes.Invalidate(p.Target,true);}
                 window.Dispatcher.Invoke(()=> {
                     for(int i=0;i<favorites.Count;i++)

@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$App = 'FileHelm.exe',
     [switch]$RegistryTest,
     [switch]$InterfaceTest
@@ -12,7 +12,7 @@ try {
     if (-not (Test-Path -LiteralPath $fx)) { $fx = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319' }
     $refs = @('WPF\PresentationFramework.dll','WPF\PresentationCore.dll','WPF\WindowsBase.dll','System.Xaml.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll') |
         ForEach-Object { '/r:' + (Join-Path $fx $_) }
-    $tests = @('FeatureTests','Version12Tests')
+    $tests = @('FeatureTests','Version12Tests','Version13Tests','SpaceTests','SavedSizeTests')
     if ($InterfaceTest) { $tests += 'InterfaceTests' }
     foreach ($test in $tests) {
         & (Join-Path $fx 'csc.exe') /nologo /codepage:65001 /target:exe /win32manifest:FileHelm.manifest "/out:$driver" @refs "tests\$test.cs"

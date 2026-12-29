@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -71,6 +71,19 @@ class InterfaceTests {
    for(int i=0;i<100 && (string)folder.GetValue(right,null)!=target;i++) Pause(40);
    Verify((string)folder.GetValue(right,null)==target && Field("active")==right,"drive click opens correct pane");
    Verify(Selector.GetIsSelected(shortcut) && (string)buttons("left").Single(b=>Selector.GetIsSelected(b)).Tag==current,"independent drive highlight");
+   var footer=(TextBlock)right.GetType().GetField("usageInfo",Flags).GetValue(right);
+   var used=(Border)right.GetType().GetField("diskFill",Flags).GetValue(right);
+   TestModal(()=>Call("AnalyzeSpace"),d=>{
+      var summary=Children<TextBlock>(d).FirstOrDefault(t=>t.Text.StartsWith(target) && t.ToolTip!=null);
+      if(summary==null)return false;
+      var bar=summary.Inlines.OfType<System.Windows.Documents.InlineUIContainer>().Single().Child as Grid;
+      Verify(bar!=null && bar.IsVisible && Math.Abs(((Border)bar.Children[1]).Width-used.Width)<.1,"disk usage bar");
+      string capacity=footer.Text.Split(new[]{" z "},StringSplitOptions.None).Last();
+      Verify(summary.Text.Contains("Obsadené: ") && summary.Text.Contains(" z "+capacity) &&
+         summary.ToolTip.ToString().Contains("Voľné: ") && summary.ToolTip.ToString().Contains("Kapacita: "+capacity),"drive capacity and tooltip");
+      Console.WriteLine("Drive summary "+summary.Text+" | "+footer.Text);
+      return true;
+   },"drive usage, capacity and free space match the pane");
    right.GetType().GetMethod("Back",Flags).Invoke(right,null);
    for(int i=0;i<100 && (string)folder.GetValue(right,null)!=old;i++) Pause(40);
    Verify((string)folder.GetValue(right,null)==old && (string)buttons("right").Single(b=>Selector.GetIsSelected(b)).Tag==current,"history restores drive selection");
@@ -295,6 +308,215 @@ class InterfaceTests {
     File.Delete(moved); Call("Activate",Field("left"));
     Console.WriteLine("PASS WPF drop to opposite pane and move onto folder");
  }
+ static void Capture(string name){
+    if(Environment.GetEnvironmentVariable("FILEHELM_CAPTURE_UI")!="1")return;
+    var render=new System.Windows.Media.Imaging.RenderTargetBitmap((int)w.ActualWidth,(int)w.ActualHeight,96,96,PixelFormats.Pbgra32);
+    render.Render(w);var enc=new System.Windows.Media.Imaging.PngBitmapEncoder();
+    enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(render));
+    using(var f=File.Create("dist/"+name+".png"))enc.Save(f);
+ }
+ static void LayoutTests(){
+    var pane=Field("left");
+    Func<string,FrameworkElement> part=name=>(FrameworkElement)((FrameworkElement)pane.GetType().GetField("root",Flags).GetValue(pane)).FindName(name);
+    Action<string> toggle=key=>{
+      var b=(ToggleButton)((System.Collections.IDictionary)Field("switches"))[key];
+      b.GetType().GetMethod("OnClick",Flags).Invoke(b,null);Pause(90);
+    };
+    var width=Files("left").ActualWidth;var height=Files("left").ActualHeight;
+    Verify(part("TabRow").IsVisible && part("SearchRow").IsVisible && Find<Border>("Sidebar").IsVisible,"full layout default");
+    var query=(TextBox)part("Query");
+    int csv=Directory.GetFiles(Path.Combine(dir,"Projekty"),"*.csv").Length;
+    query.Text="*.csv";Pause(600);
+    Verify(csv>0 && Files("left").Items.Count==csv,"initial search filter");
+    query.Clear();Pause(500);
+    Click("viewButton");Capture("layout131");
+    Verify(Children<CheckBox>(Find<Grid>("ViewPanel")).Count()==0,"no checkboxes");
+    Click("ShowPreview");Click("SinglePane");
+    Verify(!Find<ContentPresenter>("RightHost").IsVisible && Find<Border>("SidePreview").IsVisible,"pane controls");
+    query.Text="*.csv";Pause(450);
+    Click("MinimalLayout");Click("CloseView");Pause(300);Capture("minimal131");
+    Verify(query.Text=="" && Files("left").Items.Count>10,"no hidden filter");
+    Console.WriteLine("PASS hiding search restores unfiltered items");
+    Verify(!Find<Border>("Sidebar").IsVisible && !Find<Border>("CommandFooter").IsVisible && !Find<Border>("SidePreview").IsVisible,"minimal visible bars");
+    Verify(Files("left").ActualWidth>width+65 && Files("left").ActualHeight>height+80 && Files("right").IsVisible,"reclaimed space");
+    Verify(!part("TabRow").IsVisible && !part("SearchRow").IsVisible && !part("AddressRow").IsVisible && part("SummaryRow").IsVisible && part("DriveRow").IsVisible,"minimal rows");
+    Console.WriteLine("PASS minimal layout, full-width lists, both drives and summaries");
+    pane.GetType().GetMethod("FocusLocation",Flags).Invoke(pane,null);Pause(100);
+    Verify(part("AddressRow").IsVisible && part("Location").IsKeyboardFocusWithin,"temporary address bar");
+    Files("left").Focus();Pause(120);
+    Verify(!part("AddressRow").IsVisible,"dismiss address");
+    pane.GetType().GetMethod("FocusQuery",Flags).Invoke(pane,new object[]{false});Pause(150);
+    Verify(part("SearchRow").IsVisible && part("Query").IsKeyboardFocusWithin,"temporary search");
+    Files("left").Focus();Pause(120);
+    Verify(!part("SearchRow").IsVisible,"dismiss search");
+    Console.WriteLine("PASS temporary address and search keyboard access");
+    var bar=Find<DockPanel>("TransferBar");
+    bar.Visibility=Visibility.Visible;Call("UpdateFooter");
+    Verify(Find<Button>("CancelTransfer").IsVisible && !Find<StackPanel>("Commands").IsVisible,"transfer controls available in minimal mode");
+    bar.Visibility=Visibility.Collapsed;Call("UpdateFooter");
+    Verify(!Find<Border>("CommandFooter").IsVisible,"transfer bar has no idle gap");
+    Console.WriteLine("PASS temporary transfer controls");
+    w.Close();Pause(150);Start(true);pane=Field("left");
+    Verify(!Find<Border>("Sidebar").IsVisible && !part("SearchRow").IsVisible && part("DriveRow").IsVisible,"minimal after restart");
+    Click("viewButton");toggle("TreeGroup");toggle("DriveRow");toggle("SummaryRow");toggle("CommandButtons");
+    Verify(Find<TreeView>("Tree").IsVisible && !Find<StackPanel>("Tools").IsVisible && !part("PaneHeader").IsVisible,"tree only and no header");
+    w.Close();Pause(150);Start(true);pane=Field("left");
+    Verify(Find<TreeView>("Tree").IsVisible && !Find<StackPanel>("QuickLinks").IsVisible && !part("SummaryRow").IsVisible && !part("DriveRow").IsVisible && !part("SearchRow").IsVisible && Find<Border>("CommandFooter").IsVisible,"custom layout persistence");
+    Click("viewButton");Click("ToggleSidebar");Verify(!Find<Border>("Sidebar").IsVisible,"hide sidebar");
+    Click("ToggleSidebar");Verify(Find<StackPanel>("Tools").IsVisible,"restore sidebar");
+    Click("FullLayout");Click("FilesPage");Capture("files131");Click("CloseView");
+    Verify(part("TabRow").IsVisible && part("SearchRow").IsVisible && part("DriveRow").IsVisible && part("SummaryRow").IsVisible,"full layout restored");
+    Console.WriteLine("PASS custom layout persistence, sidebar controls, full layout restore");
+ }
+ static void MapTests(string source){
+    var root=Directory.CreateDirectory(Path.Combine(dir,"MapTest")).FullName;
+    var games=Directory.CreateDirectory(Path.Combine(root,"Games")).FullName;
+    File.WriteAllBytes(Path.Combine(games,"big.bin"),new byte[2000000]);
+    Directory.CreateDirectory(Path.Combine(root,"Empty"));
+    Directory.CreateDirectory(Path.Combine(root,"Photos"));
+    File.WriteAllText(Path.Combine(root,"Photos","image.jpg"),"tiny");
+    File.WriteAllText(Path.Combine(root,"tiny.txt"),"x");
+    File.WriteAllText(Path.Combine(root,"notes.txt"),"hello");
+    var pane=Field("left");
+    Call("Activate",pane);
+    Action<string> go=path=>{pane.GetType().GetMethod("Go",Flags).Invoke(pane,new object[]{path,-1});Pause(320);};
+    go(root);
+    Func<Window,Border[]> tiles=d=>Children<Border>(d).Where(b=>b.Parent is Canvas && b.ToolTip!=null && b.Cursor==System.Windows.Input.Cursors.Hand).ToArray();
+    Action<Border[]> check=blocks=>{
+       var canvas=(Canvas)blocks[0].Parent;
+       var areas=blocks.Select(b=>new Rect(Canvas.GetLeft(b),Canvas.GetTop(b),b.ActualWidth,b.ActualHeight)).ToArray();
+       for(int i=0;i<areas.Length;i++){
+         var rect=areas[i];
+         Verify(rect.Width>=155 && rect.Height>=59 && rect.Right<=canvas.ActualWidth && rect.Bottom<=canvas.ActualHeight,"tile bounds "+rect);
+         for(int j=0;j<i;j++)Verify(!rect.IntersectsWith(areas[j]),"map overlap");
+       }
+    };
+    int stage=0;
+    TestModal(()=>Call("AnalyzeSpace"),d=>{
+       var blocks=tiles(d);
+       if(blocks.Length==0)return false;
+       if(stage==2)return blocks.Length==1 && blocks[0].ToolTip.ToString().Contains("big.bin");
+       if(blocks.Length!=5)return false;
+       Verify(Children<TextBlock>(d).Any(t=>t.Text.StartsWith(root) && !t.Text.Contains("Used:") &&
+          !t.Inlines.OfType<System.Windows.Documents.InlineUIContainer>().Any()),"subfolder shows folder size only");
+       check(blocks);
+       var names=blocks.SelectMany(b=>Children<TextBlock>(b)).Select(t=>t.Text).ToArray();
+       Verify(names.Contains("Games") && names.Contains("Empty") && names.Contains("tiny.txt") &&
+          names.Any(n=>n.Contains("< 0.1 %")) && names.Any(n=>n.Contains("> 99.9 %")),"small shares");
+       if(stage++==0){
+          if(Environment.GetEnvironmentVariable("FILEHELM_CAPTURE_MAP")=="1"){
+            var content=d;
+            var bitmap=new System.Windows.Media.Imaging.RenderTargetBitmap((int)content.ActualWidth,(int)content.ActualHeight,96,96,PixelFormats.Pbgra32);
+            bitmap.Render(content);var enc=new System.Windows.Media.Imaging.PngBitmapEncoder();
+            enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
+            using(var f=File.Create("dist/skew-map.png"))enc.Save(f);
+          }
+          d.Width=d.MinWidth;d.Height=d.MinHeight;
+       }else{
+          blocks.First(b=>b.ToolTip.ToString().StartsWith(games+"\n")).RaiseEvent(new System.Windows.Input.KeyEventArgs(
+            System.Windows.Input.Keyboard.PrimaryDevice,PresentationSource.FromVisual(d),0,System.Windows.Input.Key.Enter){RoutedEvent=UIElement.KeyDownEvent});
+       }
+       return false;
+    },"Games >99.9%, one-byte file, empty folder, resize and open folder");
+    for(int i=0;i<64;i++)File.WriteAllBytes(Path.Combine(root,"file-"+i+".bin"),new byte[1]);
+    Call("RefreshSizes");Pause(300);
+    var seen=new System.Collections.Generic.HashSet<string>();
+    bool back=false;
+    TestModal(()=>Call("AnalyzeSpace"),d=>{
+       var blocks=tiles(d);
+       if(blocks.Length==0)return false;
+       var next=Children<Button>(d).First(b=>object.Equals(b.ToolTip,"Next page"));
+       var previous=Children<Button>(d).First(b=>object.Equals(b.ToolTip,"Previous page"));
+       if(!Children<TextBlock>(d).Any(t=>t.Text.EndsWith(" / 69")))return false;
+       check(blocks);
+       if(back)return next.IsEnabled;
+       foreach(var block in blocks)Verify(seen.Add(block.ToolTip.ToString().Split('\n')[0]),"duplicate tile");
+       if(!next.IsEnabled){Verify(seen.Count==69 && previous.IsEnabled,"all pages reached");back=true;}
+       (back?previous:next).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+       return false;
+    },"all 69 map items reachable exactly once and page back");
+    go(source);
+ }
+ static void Version13(string source){
+    var pane=Field("left");var ptype=pane.GetType();
+    var list=Files("left");
+    Action<int> set=i=>{ptype.GetMethod("SetMode",Flags).Invoke(pane,new object[]{i});Pause(150);};
+    Call("Activate",pane);
+    foreach(var mode in new[]{1,2,3,4,0}){
+       set(mode);
+       Verify((list.View==null)==(mode!=0),"grid switch "+mode);
+       list.ScrollIntoView(list.Items[list.Items.Count-1]);Pause(100);
+       Verify(Children<ListViewItem>(list).Any(),"visible cards "+mode);
+       if(mode!=0)Verify(Children<TextBlock>(list).Any(t=>t.Name=="Title"),"card name");
+    }
+    Console.WriteLine("PASS all icon sizes, tiles, scrolling and details");
+    var item=list.Items.Cast<object>().First(x=>((string)x.GetType().GetProperty("Name").GetValue(x,null))=="Cenník.csv");
+    list.SelectedItem=item;Call("TogglePreview",true);Pause(300);
+    var panel=Find<Border>("SidePreview");
+    Verify(panel.IsVisible && panel.ActualWidth>=185 && Children<TextBlock>(panel).Any(t=>t.Text=="Test"),"side preview");
+    list.SelectedIndex=0;list.SelectedItem=item;Pause(330);
+    Verify(Children<TextBlock>(panel).Any(t=>t.Text=="Test"),"rapid preview change");
+    set(3);w.Close();Pause(130);Start(true);
+    list=Files("left");pane=Field("left");
+    panel=Find<Border>("SidePreview");
+    Verify(panel.TranslatePoint(new Point(panel.ActualWidth,0),w).X<=w.ActualWidth-10,"preview fits minimum width");
+    Verify(list.View==null && Find<Border>("SidePreview").IsVisible && Files("right").View!=null,"per-folder view persisted");
+    Console.WriteLine("PASS per-folder settings and preview survive restart");
+    var file=Path.Combine(source,"A-preview.png");
+    File.Copy(Path.Combine(dir,"Preview.png"),file);
+    Call("RefreshSizes");Pause(300);
+    var photo=list.Items.Cast<object>().First(x=>(string)x.GetType().GetProperty("FullPath").GetValue(x,null)==file);
+    list.SelectedItem=photo;list.ScrollIntoView(photo);Pause(650);
+    Verify(Children<Image>(Find<Border>("SidePreview")).Any(image=>image.Source!=null),"image side preview");
+    Verify(Children<Image>(list).Any(image=>image.Name=="Picture" && image.Source!=null),"thumbnail");
+    Console.WriteLine("PASS real PNG thumbnail and side preview");
+    if(Environment.GetEnvironmentVariable("FILEHELM_CAPTURE_UI")=="1"){
+       var render=new System.Windows.Media.Imaging.RenderTargetBitmap((int)w.ActualWidth,(int)w.ActualHeight,96,96,PixelFormats.Pbgra32);
+       render.Render(w);var enc=new System.Windows.Media.Imaging.PngBitmapEncoder();
+       enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(render));
+       using(var f=File.Create("dist/ui130.png"))enc.Save(f);
+    }
+    var video=Environment.GetEnvironmentVariable("FILEHELM_TEST_VIDEO");
+    if(!string.IsNullOrEmpty(video)){
+       var path=Path.Combine(source,"A-clip"+Path.GetExtension(video));
+       File.Copy(video,path);
+       Call("RefreshSizes");Pause(300);
+       var clip=list.Items.Cast<object>().First(x=>(string)x.GetType().GetProperty("FullPath").GetValue(x,null)==path);
+       list.SelectedItem=clip;list.ScrollIntoView(clip);
+       for(int turn=0;turn<20 && !Children<MediaElement>(panel).Any(m=>m.HasVideo && m.NaturalDuration.HasTimeSpan);turn++)Pause(150);
+       Verify(Children<MediaElement>(panel).Any(m=>m.HasVideo),"video metadata");
+       Console.WriteLine("PASS video side preview");
+       var container=(ListViewItem)list.ItemContainerGenerator.ContainerFromItem(clip);
+       if(Children<Image>(container).Any(i=>i.Name=="Picture" && i.Source!=null))Console.WriteLine("PASS video thumbnail");
+       else Console.WriteLine("INFO Windows did not supply a video thumbnail");
+       list.UnselectAll();Pause(300);File.Delete(path);
+    }
+    set(0);File.Delete(file);Call("RefreshSizes");Pause(200);
+    Call("TogglePreview",false);list.UnselectAll();
+    Console.WriteLine("PASS side preview and rapid changes");
+    TestModal(()=>Call("ShowVisits"),d=>Children<CheckBox>(d).Any(),"history controls");
+    TestModal(()=>Call("ComparePanels"),d=>Children<ListView>(d).Any(l=>l.Items.Count>0),"compare view");
+    bool sent=false;
+    TestModal(()=>Call("FindDuplicates"),d=>{
+      if(!sent){
+         var search=Children<Button>(d).First(b=>object.Equals(b.Content,"Search"));
+         search.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));sent=true;
+      }
+      return Children<ListView>(d).Any(l=>l.Items.Count>=2);
+    },"duplicate search and results");
+    TestModal(()=>Call("AnalyzeSpace"),d=>Children<Border>(d).Any(b=>b.ToolTip!=null && b.Cursor==System.Windows.Input.Cursors.Hand),"space map");
+    int step=0;
+    TestModal(()=>Call("AnalyzeSpace"),d=>{
+      bool map=Children<Border>(d).Any(b=>b.ToolTip!=null && b.Cursor==System.Windows.Input.Cursors.Hand);
+      var labels=new[]{"Items","Largest files","Type","Map"};
+      if(step==4)return map;
+      if(step==0?!map:!Children<ListView>(d).Any(l=>l.Items.Count>0))return false;
+      string title=labels[step++];
+      var button=Children<Button>(d).First(b=>object.Equals(b.Content,title));
+      button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+      return false;
+    },"reopen space map, items, largest files, types and return");
+ }
  static void ExtraFeatures(string source){
     var pane=Field("left");
     var ptype=pane.GetType();
@@ -370,11 +592,13 @@ class InterfaceTests {
         File.WriteAllBytes(Path.Combine(dir,"Dokumenty",n),new byte[n.Length*131]);
      }
 
-     Start();ExtraFeatures(projects);
+     Start();
+     if(args.Length>1 && args[1]=="map"){MapTests(projects);return 0;}
+     LayoutTests();ExtraFeatures(projects);Version13(projects);MapTests(projects);
 
 var list=Files("left"); Console.WriteLine("Language "+w.Language);Verify(w.Language.IetfLanguageTag.ToLowerInvariant()=="en-gb","English default");
      list.SelectedIndex=0;list.SelectedItems.Add(list.Items[4]);Call("ToggleFavorites");
-     Click("viewButton");Click("CompactView");Click("viewButton");
+     Click("viewButton");Click("FilesPage");Click("CompactView");Click("viewButton");
      Drag(0,55);Drag(1,-15);var grid=(GridView)list.View;double width=grid.Columns[0].Width;
      Console.WriteLine("widths "+width+" "+grid.Columns[1].Width);Verify(width>145 && grid.Columns[1].Width==60,"grip");
      Verify(((GridView)Files("right").View).Columns[1].Width==75,"independent");
@@ -388,6 +612,18 @@ var list=Files("left"); Console.WriteLine("Language "+w.Language);Verify(w.Langu
      }
      w.Close();Pause(200);Start();Verify(Math.Abs(((GridView)Files("left").View).Columns[0].Width-width)<.01,"persist");
      Verify(w.Language.IetfLanguageTag.ToLowerInvariant()=="sk-sk","persist language");
+     Click("viewButton");
+     Verify(Find<Button>("ToggleSidebar").ActualWidth>60,"full sidebar label");
+     Capture("menu-sk");
+     foreach(string theme in new[]{"Light","Glass","Dark"}){
+        var selected=Enum.Parse(Field("theme").GetType(),theme);
+        Call("ApplyTheme",selected);
+        Verify(Find<UniformGrid>("PaneOptions").Children.Count==6 && Find<UniformGrid>("SidebarOptions").Children.Count==4,"theme layout "+theme);
+        Capture("menu-sk-"+theme);
+     }
+     Click("MinimalLayout");Click("CloseView");Capture("minimal-sk");
+     Click("viewButton");Click("FullLayout");Click("CloseView");
+     Console.WriteLine("PASS Slovak layout controls and minimum window width");
      DriveShortcuts();
      Click("settingsButton");Click("settingsButton");
      Files("left").SelectedIndex=0;Files("left").SelectedItems.Add(Files("left").Items[4]);Call("ToggleFavorites");Verify(Find<StackPanel>("Favorites").Children.Count==1,"remove");

@@ -22,6 +22,7 @@ $references = @(
     'System.Runtime.dll'
     'System.Threading.Tasks.dll'
     'System.IO.dll'
+    'System.Windows.Forms.dll'
     'System.Web.Extensions.dll'
     'System.Runtime.WindowsRuntime.dll'
     'System.Runtime.InteropServices.WindowsRuntime.dll'
@@ -29,6 +30,7 @@ $references = @(
 $arguments = @('/nologo', '/codepage:65001', '/target:winexe', '/platform:anycpu', '/optimize+', '/unsafe', '/win32manifest:FileHelm.manifest', '/win32icon:FileHelm.ico',
     "/out:$OutputName", '/resource:MainWindow.xaml,FileHelm.MainWindow.xaml', '/resource:Languages.tsv,FileHelm.Languages.tsv')
 $arguments += @('I18n.cs', 'Preferences.cs', 'FolderHandler.cs', 'TransferClipboard.cs')
+$arguments += @('Search.cs','Tools.cs','Views.cs','Layout.cs','Analysis.cs','Journal.cs')
 $arguments += @('Workspace.cs','Transfers.cs','BatchRename.cs','Preview.cs','ArchiveView.cs','Updates.cs')
 $metadata = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\UnionMetadata\*\Windows.winmd" |
     Where-Object { $_.Directory.Name -match '^10\.' } | Sort-Object FullName -Descending | Select-Object -First 1
@@ -42,7 +44,7 @@ $arguments += $libraries | ForEach-Object { "/resource:lib\$_.dll,Libraries.$_.d
 $arguments += '/resource:lib\ThirdPartyNotices.txt,FileHelm.ThirdPartyNotices.txt'
 $arguments += @('/reference:lib\SharpCompress.dll', '/reference:lib\Microsoft.Bcl.AsyncInterfaces.dll',
     '/reference:lib\System.Threading.Tasks.Extensions.dll')
-$arguments += @('FileOperations.cs', 'ArchiveReader.cs', 'FileIcon.cs', 'FolderSizes.cs', 'FolderSizeCache.cs', 'SessionSettings.cs', 'OpenWith.cs', 'GlassBackdrop.cs', 'FileHelmLogo.cs', 'MainWindow.cs')
+$arguments += @('FileOperations.cs', 'ArchiveReader.cs', 'FileIcon.cs', 'FolderSizes.cs', 'FolderSizeCache.cs', 'SizeStore.cs', 'SpaceAnalysis.cs', 'SpaceMap.cs', 'SessionSettings.cs', 'OpenWith.cs', 'GlassBackdrop.cs', 'FileHelmLogo.cs', 'MainWindow.cs')
 
 Push-Location -LiteralPath $PSScriptRoot
 try {
